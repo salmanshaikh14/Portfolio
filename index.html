@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Salman Shaikh — Creative Director</title>
+<meta name="description" content="Salman Shaikh — Creative Director & Art Director. Campaigns, brands and visual stories for global names."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700;900&family=Permanent+Marker&family=Outfit:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+
+<!-- ============================================================
+  ██████╗  █████╗ ████████╗ █████╗     ███████╗████████╗ ██████╗ ██████╗ ███████╗
+  ██╔══██╗██╔══██╗╚══██╔══╝██╔══██╗    ██╔════╝╚══██╔══╝██╔═══██╗██╔══██╗██╔════╝
+  ██║  ██║███████║   ██║   ███████║    ███████╗   ██║   ██║   ██║██████╔╝█████╗
+  ██║  ██║██╔══██║   ██║   ██╔══██║    ╚════██║   ██║   ██║   ██║██╔══██╗██╔══╝
+  ██████╔╝██║  ██║   ██║   ██║  ██║    ███████║   ██║   ╚██████╔╝██║  ██║███████╗
+  ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝    ╚══════╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝╚══════╝
+
+  ┌─────────────────────────────────────────────────────────────────┐
+  │  HOW TO ADD A NEW PROJECT — READ BEFORE EDITING                 │
+  │                                                                 │
+  │  1. Find the PROJECTS array below (search: "PROJECTS ARRAY")   │
+  │  2. Copy any existing project object {}                         │
+  │  3. Paste it at the END of the array (before the closing ])    │
+  │  4. Fill in your new project's details                         │
+  │  5. Save & refresh — done! No other changes needed.            │
+  │                                                                 │
+  │  Each project has these fields:                                 │
+  │  • id        : unique number (increment by 1)                  │
+  │  • title     : project name                                     │
+  │  • category  : "campaign" | "brand" | "digital" | "social"    │
+  │               | "film" — used for filtering                     │
+  │  • year      : string e.g. "2025"                              │
+  │  • client    : client name                                      │
+  │  • role      : your role on the project                        │
+  │  • tools     : comma-separated tools                           │
+  │  • cover     : URL to the main/cover image                     │
+  │  • gallery   : array of image URLs shown inside the modal      │
+  │  • behanceUrl: link to the Behance project                     │
+  │  • summary   : 2-3 line project overview                       │
+  │  • concept   : creative concept description                     │
+  │  • approach  : design approach description                      │
+  │  • outcome   : result / impact                                  │
+  │  • accent    : hex color for this card's accent (optional)     │
+  └─────────────────────────────────────────────────────────────────┘
+============================================================ -->
+
+<style>
+/* ─── RESET ──────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080808;
+  --bg2:#0f0f0f;
+  --bg3:#181818;
+  --surface:#111;
+  --border:rgba(255,255,255,0.07);
+  --text:#F5F0E8;
+  --muted:rgba(245,240,232,0.45);
+  --faint:rgba(245,240,232,0.1);
+  --pink:#FF2D78;
+  --yellow:#FFE600;
+  --green:#00FFB3;
+  --blue:#3D8EFF;
+  --orange:#FF6B2B;
+  --purple:#BF5FFF;
+  --font-display:'Big Shoulders Display',impact,sans-serif;
+  --font-marker:'Permanent Marker',cursive;
+  --font-bebas:'Bebas Neue',impact,sans-serif;
+  --font-body:'Outfit',system-ui,sans-serif;
+  --nav-h:70px;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);overflow-x:hidden;cursor:none}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:100%;object-fit:cover}
+button{border:none;cursor:none}
+
+/* ─── CUSTOM CURSOR ──────────────────────────────────────────── */
+#cur{
+  position:fixed;top:0;left:0;width:12px;height:12px;
+  background:var(--yellow);border-radius:50%;
+  pointer-events:none;z-index:99999;
+  transform:translate(-50%,-50%);
+  transition:width .3s var(--ease),height .3s var(--ease),background .3s;
+  mix-blend-mode:difference;
+}
+#cur2{
+  position:fixed;top:0;left:0;width:36px;height:36px;
+  border:1.5px solid var(--yellow);border-radius:50%;
+  pointer-events:none;z-index:99998;
+  transform:translate(-50%,-50%);
+  transition:width .3s var(--ease),height .3s var(--ease),opacity .3s,border-color .3s;
+}
+body.hov #cur{width:64px;height:64px;background:rgba(255,230,0,0.12)}
+body.hov #cur2{opacity:0}
+
+/* ─── GRAIN OVERLAY ──────────────────────────────────────────── */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.9'/%3E%3C/svg%3E");
+  opacity:.028;
+}
+
+/* ─── NAVIGATION ─────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;z-index:1000;
+  transition:background .4s,backdrop-filter .4s,border-color .4s;
+}
+nav.sc{background:rgba(8,8,8,.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.logo{
+  font-family:var(--font-display);
+  font-size:26px;font-weight:900;letter-spacing:.04em;
+  display:flex;align-items:center;gap:2px;
+}
+.logo-s{color:var(--yellow);-webkit-text-stroke:0px;}
+.logo-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--pink);display:inline-block;margin:0 3px 4px;
+}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{
+  font-family:var(--font-bebas);
+  font-size:18px;letter-spacing:.12em;
+  color:var(--muted);transition:color .2s;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-2px;left:0;
+  width:0;height:2px;background:var(--yellow);
+  transition:width .3s var(--ease);
+}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:12px}
+.hire-btn{
+  padding:10px 22px;
+  background:var(--yellow);
+  color:#000;
+  font-family:var(--font-display);
+  font-size:15px;font-weight:700;letter-spacing:.06em;
+  border-radius:2px;
+  transition:transform .2s,box-shadow .2s;
+}
+.hire-btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--pink)}
+.ham{display:none;flex-direction:column;gap:5px;background:none}
+.ham span{width:26px;height:2px;background:var(--text);transition:all .3s;border-radius:2px}
+
+/* ─── HERO ───────────────────────────────────────────────────── */
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:flex-end;padding:0 40px 70px;
+  position:relative;overflow:hidden;
+}
+/* spray paint BG circles */
+.spray{
+  position:absolute;border-radius:50%;
+  filter:blur(90px);pointer-events:none;
+}
+.spray-1{width:600px;height:600px;background:rgba(255,45,120,.07);top:-100px;right:-100px}
+.spray-2{width:500px;height:500px;background:rgba(61,142,255,.06);bottom:-50px;left:-100px}
+.spray-3{width:300px;height:300px;background:rgba(255,230,0,.05);top:40%;left:40%}
+
+/* graffiti tag decorations */
+.grfx{
+  position:absolute;font-family:var(--font-marker);
+  opacity:.06;pointer-events:none;user-select:none;
+  white-space:nowrap;
+}
+.grfx-1{font-size:200px;color:var(--pink);top:10%;left:-20px;transform:rotate(-8deg)}
+.grfx-2{font-size:120px;color:var(--yellow);bottom:15%;right:-40px;transform:rotate(5deg)}
+.grfx-3{font-size:60px;color:var(--green);top:55%;left:38%;transform:rotate(-3deg)}
+
+/* animated grid */
+.hero-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-bebas);font-size:16px;letter-spacing:.22em;
+  color:var(--pink);margin-bottom:20px;
+  opacity:0;transform:translateY(16px);
+  animation:fadeUp .7s var(--ease) .2s forwards;
+}
+.hero-eyebrow::before{content:'';width:28px;height:2px;background:var(--pink)}
+.hero-eyebrow::after{content:'//';color:rgba(255,45,120,.3)}
+
+.hero-name{
+  font-family:var(--font-display);
+  font-size:clamp(80px,13vw,200px);
+  font-weight:900;
+  line-height:.88;
+  letter-spacing:-.01em;
+  margin-bottom:12px;
+  opacity:0;transform:translateY(30px);
+  animation:fadeUp .9s var(--ease) .35s forwards;
+}
+.hero-name span{
+  display:block;
+  -webkit-text-stroke:2px var(--text);
+  color:transparent;
+}
+.hero-name span.filled{
+  -webkit-text-stroke:0;
+  color:var(--yellow);
+}
+
+.hero-role{
+  font-family:var(--font-bebas);
+  font-size:clamp(18px,3vw,32px);
+  letter-spacing:.28em;
+  color:var(--muted);
+  margin-bottom:48px;
+  opacity:0;transform:translateY(16px);
+  animation:fadeUp .7s var(--ease) .55s forwards;
+}
+.hero-role strong{color:var(--green);font-family:inherit}
+
+.hero-bottom{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:40px;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .7s var(--ease) .7s forwards;
+}
+.hero-bio{
+  max-width:400px;font-size:15px;line-height:1.85;color:var(--muted);
+  border-left:3px solid var(--yellow);padding-left:20px;
+}
+.hero-bio strong{color:var(--text)}
+
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.btn-primary{
+  padding:14px 32px;
+  background:var(--pink);color:#fff;
+  font-family:var(--font-display);font-size:18px;font-weight:700;letter-spacing:.06em;
+  border-radius:2px;
+  display:flex;align-items:center;gap:10px;
+  transition:transform .25s,box-shadow .25s;
+}
+.btn-primary:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--yellow)}
+.btn-ghost{
+  padding:13px 28px;
+  border:2px solid var(--border);color:var(--muted);
+  font-family:var(--font-display);font-size:18px;font-weight:700;letter-spacing:.06em;
+  border-radius:2px;
+  transition:border-color .25s,color .25s;
+}
+.btn-ghost:hover{border-color:var(--green);color:var(--green)}
+
+.scroll-cue{
+  position:absolute;right:40px;bottom:50%;
+  writing-mode:vertical-rl;
+  font-family:var(--font-bebas);font-size:14px;letter-spacing:.25em;
+  color:var(--muted);
+  display:flex;align-items:center;gap:10px;
+  opacity:0;animation:fadeIn 1s .9s forwards;
+}
+.scroll-cue::after{
+  content:'';width:1.5px;height:60px;
+  background:linear-gradient(to bottom,var(--yellow),transparent);
+  animation:sb 2s ease-in-out infinite;
+}
+@keyframes sb{0%,100%{height:40px;opacity:.4}50%{height:70px;opacity:1}}
+
+/* ─── MARQUEE ─────────────────────────────────────────────────── */
+.marquee{
+  overflow:hidden;padding:18px 0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  margin-bottom:100px;
+}
+.mtrack{
+  display:flex;gap:0;width:max-content;
+  animation:mq 30s linear infinite;
+}
+.mitem{
+  display:flex;align-items:center;
+  font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);
+  padding:0 40px;
+  border-right:1px solid var(--border);
+  gap:12px;white-space:nowrap;
+}
+.mitem.hot{color:var(--pink)}
+.mitem.cool{color:var(--yellow)}
+.mitem.fresh{color:var(--green)}
+.mitem.deep{color:var(--blue)}
+.mdot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ─── SECTION BASE ─────────────────────────────────────────────── */
+section{padding:100px 40px}
+.sec-eyebrow{
+  display:flex;align-items:center;gap:12px;
+  font-family:var(--font-bebas);font-size:15px;letter-spacing:.22em;
+  margin-bottom:20px;
+}
+.sec-heading{
+  font-family:var(--font-display);
+  font-size:clamp(48px,7vw,100px);
+  font-weight:900;line-height:.92;letter-spacing:-.01em;
+  margin-bottom:60px;
+}
+.outline-text{
+  -webkit-text-stroke:2px currentColor;color:transparent;
+}
+
+/* ─── PROJECTS ─────────────────────────────────────────────────── */
+#work{padding-top:0}
+
+/* filter bar */
+.filters{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px;
+}
+.fbtn{
+  padding:8px 20px;
+  border:2px solid var(--border);border-radius:100px;
+  font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:.06em;
+  color:var(--muted);background:transparent;
+  transition:all .25s;
+}
+.fbtn:hover,.fbtn.on{border-color:var(--yellow);color:var(--yellow);background:rgba(255,230,0,.06)}
+
+/* BENTO GRID */
+.pgrid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:3px;
+}
+/* layout rules — override in JS per rendered card */
+.pcard{position:relative;overflow:hidden;background:var(--bg3);cursor:none}
+/* default spans set in HTML */
+
+/* graffiti drip SVG on cards */
+.pcard::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;
+  height:4px;
+  background:var(--card-accent,var(--yellow));
+  transform-origin:left;transform:scaleX(0);
+  transition:transform .5s var(--ease);
+  z-index:2;
+}
+.pcard:hover::before{transform:scaleX(1)}
+
+.pcard-img{width:100%;height:100%;position:absolute;inset:0;transition:transform .8s var(--ease),filter .6s}
+.pcard:hover .pcard-img{transform:scale(1.07);filter:saturate(1.2) brightness(.65)}
+
+/* static dim */
+.pcard-img{filter:brightness(.82) saturate(.95)}
+
+.pcard-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.1) 55%,transparent 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:28px;
+  opacity:0;transition:opacity .4s var(--ease);
+}
+.pcard:hover .pcard-overlay{opacity:1}
+
+/* permanent strip (visible always) */
+.pcard-strip{
+  position:absolute;bottom:0;left:0;right:0;padding:20px 22px;
+  background:linear-gradient(to top,rgba(0,0,0,.75),transparent);
+  transition:opacity .3s;
+}
+.pcard:hover .pcard-strip{opacity:0}
+.strip-title{
+  font-family:var(--font-display);font-size:clamp(13px,1.5vw,18px);
+  font-weight:700;color:rgba(255,255,255,.85);letter-spacing:.01em;
+}
+
+/* overlay elements */
+.ov-cat{
+  font-family:var(--font-bebas);font-size:14px;letter-spacing:.2em;
+  margin-bottom:6px;
+  color:var(--card-accent,var(--yellow));
+}
+.ov-title{
+  font-family:var(--font-display);
+  font-size:clamp(16px,2.2vw,28px);font-weight:900;
+  color:#fff;line-height:1.1;margin-bottom:14px;
+}
+.ov-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 16px;
+  border:2px solid var(--card-accent,var(--yellow));
+  border-radius:2px;
+  font-family:var(--font-display);font-size:13px;font-weight:700;letter-spacing:.06em;
+  color:var(--card-accent,var(--yellow));
+  transition:background .2s,color .2s;
+  background:transparent;
+  width:fit-content;
+}
+.ov-btn:hover{background:var(--card-accent,var(--yellow));color:#000}
+
+/* card number badge */
+.pcard-num{
+  position:absolute;top:16px;left:16px;
+  font-family:var(--font-marker);font-size:22px;
+  color:var(--card-accent,var(--yellow));
+  opacity:0;transition:opacity .3s;
+  z-index:5;
+  text-shadow:2px 2px 0 rgba(0,0,0,.5);
+}
+.pcard:hover .pcard-num{opacity:.7}
+
+/* ─── ABOUT ───────────────────────────────────────────────────── */
+#about{
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;
+}
+#about .grfx-bg{
+  position:absolute;font-family:var(--font-marker);
+  font-size:300px;color:var(--pink);
+  opacity:.03;top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;white-space:nowrap;
+}
+.about-name-big{
+  font-family:var(--font-display);font-size:clamp(60px,9vw,130px);
+  font-weight:900;line-height:.9;letter-spacing:-.02em;margin-bottom:40px;
+}
+.about-name-big .line2{
+  -webkit-text-stroke:2px var(--yellow);color:transparent;
+}
+.about-body{font-size:15px;line-height:1.9;color:var(--muted);margin-bottom:18px}
+.about-body strong{color:var(--text)}
+.highlight{
+  display:inline-block;padding:1px 6px;
+  background:var(--yellow);color:#000;font-weight:700;border-radius:2px;
+}
+.about-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:40px}
+.alink{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--font-display);font-size:16px;font-weight:700;letter-spacing:.06em;
+  padding:10px 20px;
+  border:2px solid var(--border);border-radius:2px;
+  transition:all .25s;
+}
+.alink:hover{border-color:var(--pink);color:var(--pink);transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--pink)}
+
+.brands-box{padding-top:40px}
+.brands-label{
+  font-family:var(--font-bebas);font-size:14px;letter-spacing:.22em;
+  color:var(--muted);margin-bottom:20px;
+}
+.brands-tags{display:flex;gap:10px;flex-wrap:wrap}
+.brand-tag{
+  padding:9px 18px;
+  border:1.5px solid var(--border);border-radius:100px;
+  font-family:var(--font-display);font-size:14px;font-weight:700;
+  color:var(--muted);
+  transition:all .3s;
+}
+.brand-tag:hover{
+  border-color:var(--accent-cycle,var(--green));
+  color:var(--accent-cycle,var(--green));
+  background:rgba(0,255,179,.05);
+}
+.experience-grid{
+  margin-top:48px;
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:2px;
+  background:var(--border);border:1px solid var(--border);
+}
+.exp-cell{
+  background:var(--bg2);padding:28px 20px;
+  text-align:center;
+}
+.exp-num{
+  font-family:var(--font-display);font-size:48px;font-weight:900;
+  color:var(--yellow);line-height:1;
+}
+.exp-lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+/* ─── SKILLS ──────────────────────────────────────────────────── */
+#skills{background:var(--bg2)}
+.skills-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:2px;
+}
+.skill-card{
+  background:var(--bg);padding:36px 28px;
+  position:relative;overflow:hidden;
+  border:1px solid transparent;
+  transition:border-color .3s,transform .3s var(--ease);
+}
+.skill-card::after{
+  content:attr(data-n);
+  position:absolute;right:-10px;top:-10px;
+  font-family:var(--font-display);font-size:80px;font-weight:900;
+  color:var(--faint);line-height:1;pointer-events:none;
+  transition:color .3s,transform .4s var(--ease);
+}
+.skill-card:hover{border-color:var(--sk-color,var(--pink));transform:translateY(-4px)}
+.skill-card:hover::after{color:rgba(255,45,120,.08);transform:scale(1.2) rotate(-5deg)}
+.sk-icon{font-size:28px;margin-bottom:16px}
+.sk-name{
+  font-family:var(--font-display);font-size:18px;font-weight:900;
+  letter-spacing:.04em;margin-bottom:10px;
+}
+.sk-name::after{
+  content:'';display:block;width:28px;height:3px;
+  background:var(--sk-color,var(--pink));margin-top:8px;
+}
+.sk-desc{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* ─── CONTACT ─────────────────────────────────────────────────── */
+#contact{position:relative;overflow:hidden;text-align:center;padding:140px 40px}
+#contact .bg-grfx{
+  position:absolute;inset:0;
+  font-family:var(--font-marker);font-size:260px;
+  color:var(--yellow);opacity:.025;
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:none;letter-spacing:-.05em;
+  transform:rotate(-8deg);
+}
+.contact-heading{
+  font-family:var(--font-display);
+  font-size:clamp(56px,10vw,140px);font-weight:900;
+  line-height:.9;letter-spacing:-.02em;margin-bottom:28px;
+}
+.contact-heading .stroke{-webkit-text-stroke:2px var(--pink);color:transparent}
+.contact-sub{
+  font-size:16px;line-height:1.8;color:var(--muted);
+  max-width:480px;margin:0 auto 48px;
+}
+.contact-email{
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:var(--font-display);font-size:clamp(18px,3vw,36px);font-weight:700;
+  color:var(--yellow);
+  border-bottom:3px solid var(--yellow);padding-bottom:4px;margin-bottom:60px;
+  transition:color .25s,border-color .25s;
+}
+.contact-email:hover{color:var(--pink);border-color:var(--pink)}
+.socials{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.soc{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 24px;
+  border:2px solid var(--border);border-radius:2px;
+  font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.06em;
+  transition:all .25s;
+}
+.soc:hover{transform:translate(-3px,-3px)}
+.soc.s-be:hover{border-color:var(--blue);color:var(--blue);box-shadow:4px 4px 0 var(--blue)}
+.soc.s-li:hover{border-color:var(--green);color:var(--green);box-shadow:4px 4px 0 var(--green)}
+.soc.s-pi:hover{border-color:var(--pink);color:var(--pink);box-shadow:4px 4px 0 var(--pink)}
+
+/* ─── FOOTER ──────────────────────────────────────────────────── */
+footer{
+  padding:28px 40px;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+}
+.f-logo{font-family:var(--font-display);font-size:20px;font-weight:900}
+.f-logo span{color:var(--yellow)}
+.f-copy{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.f-made{
+  font-family:var(--font-marker);font-size:14px;color:var(--muted);
+}
+
+/* ─── MODAL ───────────────────────────────────────────────────── */
+.modal{
+  position:fixed;inset:0;z-index:5000;
+  background:rgba(0,0,0,.97);
+  opacity:0;pointer-events:none;
+  transition:opacity .35s var(--ease);
+  overflow-y:auto;
+}
+.modal.open{opacity:1;pointer-events:all}
+.modal-inner{
+  max-width:1100px;margin:0 auto;padding:100px 40px 80px;
+  transform:translateY(24px);
+  transition:transform .45s var(--ease);
+}
+.modal.open .modal-inner{transform:translateY(0)}
+.modal-close{
+  position:fixed;top:24px;right:40px;
+  width:50px;height:50px;
+  border:2px solid var(--border);border-radius:50%;
+  background:rgba(8,8,8,.95);
+  color:var(--text);font-size:20px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:none;transition:border-color .2s,color .2s;z-index:5001;
+}
+.modal-close:hover{border-color:var(--pink);color:var(--pink)}
+
+/* modal accent bar */
+.modal-accent{height:4px;width:100%;margin-bottom:40px;border-radius:2px}
+
+.modal-cat{
+  font-family:var(--font-bebas);font-size:16px;letter-spacing:.22em;
+  margin-bottom:16px;
+}
+.modal-title{
+  font-family:var(--font-display);
+  font-size:clamp(40px,7vw,90px);font-weight:900;
+  line-height:.92;letter-spacing:-.02em;margin-bottom:48px;
+}
+.modal-cover{
+  width:100%;aspect-ratio:16/9;object-fit:cover;
+  margin-bottom:48px;border-radius:2px;
+}
+.modal-gallery{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:3px;margin-bottom:56px;
+}
+.modal-gallery img{aspect-ratio:4/3;width:100%}
+
+.modal-meta{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  padding:32px 0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  margin-bottom:56px;
+}
+.mmeta label{
+  display:block;font-family:var(--font-bebas);font-size:12px;letter-spacing:.2em;
+  color:var(--muted);margin-bottom:6px;
+}
+.mmeta p{font-size:14px;color:var(--text);line-height:1.5}
+.ms{margin-bottom:48px}
+.ms h3{
+  font-family:var(--font-bebas);font-size:13px;letter-spacing:.22em;
+  margin-bottom:16px;
+}
+.ms p{font-size:15px;line-height:1.85;color:var(--muted);max-width:680px}
+.ms p strong{color:var(--text)}
+.modal-footer-nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:48px;border-top:1px solid var(--border);margin-top:64px;
+  flex-wrap:wrap;gap:20px;
+}
+.mnav{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--font-display);font-size:16px;font-weight:700;letter-spacing:.06em;
+  color:var(--muted);cursor:none;transition:color .2s;
+}
+.mnav:hover{color:var(--yellow)}
+.mbehance{
+  padding:12px 24px;
+  border:2px solid var(--blue);border-radius:2px;
+  font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.06em;
+  color:var(--blue);
+  transition:all .25s;
+}
+.mbehance:hover{background:var(--blue);color:#000;transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--green)}
+
+/* ─── ANIMATIONS ──────────────────────────────────────────────── */
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{to{opacity:1}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.vis{opacity:1;transform:translateY(0)}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+
+/* ─── RESPONSIVE ──────────────────────────────────────────────── */
+@media(max-width:1024px){
+  nav{padding:0 24px}
+  section{padding:80px 24px}
+  #hero{padding:0 24px 56px}
+  #about{grid-template-columns:1fr;gap:48px}
+  .modal-meta{grid-template-columns:1fr 1fr}
+  .experience-grid{grid-template-columns:1fr 1fr}
+  .pgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hire-btn{display:none}
+  .ham{display:flex}
+  section{padding:64px 20px}
+  #hero{padding:0 20px 48px}
+  nav{padding:0 20px}
+  .hero-bottom{flex-direction:column;gap:32px;align-items:flex-start}
+  .scroll-cue{display:none}
+  .pgrid{grid-template-columns:1fr}
+  footer{flex-direction:column;text-align:center}
+  .modal-inner{padding:80px 20px 60px}
+  .modal-close{right:20px}
+  .modal-meta{grid-template-columns:1fr 1fr}
+  .modal-footer-nav{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- Cursors -->
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- ─── NAV ─────────────────────────────────────────────────────── -->
+<nav id="nav">
+  <a href="#hero" class="logo"><span class="logo-s">S</span><span class="logo-dot"></span>Shaikh</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#contact" class="hire-btn">Hire Me ↗</a>
+    <button class="ham" id="ham" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="spray spray-1"></div>
+  <div class="spray spray-2"></div>
+  <div class="spray spray-3"></div>
+  <div class="grfx grfx-1">CD</div>
+  <div class="grfx grfx-2">ART</div>
+  <div class="grfx grfx-3">✦</div>
+  <div class="hero-grid"></div>
+  <div class="scroll-cue">Scroll</div>
+
+  <div class="hero-eyebrow">Creative Director · Art Director · Navi Mumbai</div>
+  <h1 class="hero-name">
+    <span class="filled">Salman</span>
+    <span>Shaikh</span>
+  </h1>
+  <p class="hero-role">Visual Storytelling &nbsp;<strong>·</strong>&nbsp; Campaign Thinking &nbsp;<strong>·</strong>&nbsp; Brand Direction</p>
+
+  <div class="hero-bottom">
+    <p class="hero-bio">
+      Crafting <strong>bold, unforgettable campaigns</strong> for brands that dare to stand out.
+      Currently leading creative at <strong>Accenture Operations, Mumbai</strong>.
+      Available for freelance &amp; full-time.
+    </p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn-primary">View Work <span>↓</span></a>
+      <a href="#contact" class="btn-ghost">Let's Talk</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ────────────────────────────────────────────────── -->
+<div class="marquee">
+  <div class="mtrack">
+    <div class="mitem hot"><span class="mdot"></span>Creative Direction</div>
+    <div class="mitem cool"><span class="mdot"></span>Art Direction</div>
+    <div class="mitem fresh"><span class="mdot"></span>Campaign Development</div>
+    <div class="mitem deep"><span class="mdot"></span>Visual Design</div>
+    <div class="mitem hot"><span class="mdot"></span>Branding</div>
+    <div class="mitem cool"><span class="mdot"></span>Digital Design</div>
+    <div class="mitem fresh"><span class="mdot"></span>Social Media</div>
+    <div class="mitem deep"><span class="mdot"></span>UI Design</div>
+    <div class="mitem hot"><span class="mdot"></span>Creative Direction</div>
+    <div class="mitem cool"><span class="mdot"></span>Art Direction</div>
+    <div class="mitem fresh"><span class="mdot"></span>Campaign Development</div>
+    <div class="mitem deep"><span class="mdot"></span>Visual Design</div>
+    <div class="mitem hot"><span class="mdot"></span>Branding</div>
+    <div class="mitem cool"><span class="mdot"></span>Digital Design</div>
+    <div class="mitem fresh"><span class="mdot"></span>Social Media</div>
+    <div class="mitem deep"><span class="mdot"></span>UI Design</div>
+  </div>
+</div>
+
+<!-- ─── WORK ──────────────────────────────────────────────────── -->
+<section id="work">
+  <div class="sec-eyebrow rv" style="color:var(--yellow)">
+    <span>◈</span> Selected Work
+  </div>
+  <h2 class="sec-heading rv">
+    The <span class="outline-text" style="color:var(--pink)">Work</span><br/>Speaks.
+  </h2>
+  <div class="filters rv d1" id="filterBar"></div>
+  <div class="pgrid" id="projectGrid"></div>
+</section>
+
+<!-- ─── ABOUT ─────────────────────────────────────────────────── -->
+<section id="about">
+  <div class="grfx-bg">ideas.</div>
+  <div class="about-text">
+    <div class="sec-eyebrow rv" style="color:var(--green)">
+      <span>◈</span> About Me
+    </div>
+    <h2 class="about-name-big rv">
+      Salman<br/><span class="line2">Shaikh</span>
+    </h2>
+    <p class="about-body rv d1">
+      I'm a <span class="highlight">Creative Director</span> and <span class="highlight">Art Director</span>
+      based in Navi Mumbai — currently shaping creative strategy at <strong>Accenture Operations</strong>.
+      With 8+ years shaping campaigns for global and homegrown brands, I bring a sharp conceptual
+      lens to every brief.
+    </p>
+    <p class="about-body rv d2">
+      My work lives where <strong>campaign thinking</strong> meets <strong>visual storytelling</strong>.
+      Whether it's a corporate campaign for <strong>KPMG</strong>, contactless payment film for <strong>Visa India</strong>,
+      or a social-first push for <strong>Britannia</strong> — every project starts with idea, not execution.
+    </p>
+    <p class="about-body rv d3">
+      Credited as Art Director on Visa India's <em>"Tap to Pay"</em> campaign — produced by
+      Isobar India in collaboration with Offroad Films.
+    </p>
+    <div class="about-links rv d4">
+      <a href="https://www.behance.net/salmanshaikh14" target="_blank" class="alink">↗ Behance</a>
+      <a href="mailto:salman.shaikh@email.com" class="alink">✉ Email</a>
+    </div>
+  </div>
+
+  <div class="brands-box">
+    <div class="experience-grid rv">
+      <div class="exp-cell"><div class="exp-num">8+</div><div class="exp-lbl">Years</div></div>
+      <div class="exp-cell"><div class="exp-num">20+</div><div class="exp-lbl">Brands</div></div>
+      <div class="exp-cell"><div class="exp-num">12+</div><div class="exp-lbl">Projects</div></div>
+    </div>
+    <div class="brands-label rv d1" style="margin-top:40px">Brands I've shaped ↓</div>
+    <div class="brands-tags rv d2">
+      <span class="brand-tag">KPMG</span>
+      <span class="brand-tag">Estée Lauder</span>
+      <span class="brand-tag">Visa India</span>
+      <span class="brand-tag">Unilever</span>
+      <span class="brand-tag">Britannia</span>
+      <span class="brand-tag">Pizza Hut</span>
+      <span class="brand-tag">Pantaloons</span>
+      <span class="brand-tag">Sarover</span>
+      <span class="brand-tag">Phab</span>
+      <span class="brand-tag">Accenture</span>
+      <span class="brand-tag">Isobar India</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SKILLS ─────────────────────────────────────────────────── -->
+<section id="skills">
+  <div class="sec-eyebrow rv" style="color:var(--purple)"><span>◈</span> Expertise</div>
+  <h2 class="sec-heading rv">What I <span class="outline-text" style="color:var(--purple)">Do.</span></h2>
+  <div class="skills-grid" id="skillsGrid"></div>
+</section>
+
+<!-- ─── CONTACT ────────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="bg-grfx">let's go.</div>
+  <div class="sec-eyebrow rv" style="color:var(--orange);justify-content:center"><span>◈</span> Get in Touch</div>
+  <h2 class="contact-heading rv">
+    Let's Make<br/><span class="stroke">Something</span><br/>Remarkable.
+  </h2>
+  <p class="contact-sub rv d1">
+    Have a brief, a half-formed idea, or a brand that needs to make noise?
+    I'd love to hear it.
+  </p>
+  <a href="mailto:salman.shaikh@email.com" class="contact-email rv d2">
+    <span>✉</span> salman.shaikh@email.com
+  </a>
+  <div class="socials rv d3">
+    <a href="https://www.behance.net/salmanshaikh14" target="_blank" class="soc s-be">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029H23.726zm-7.726-3h3.427c-.103-1.2-.739-1.81-1.674-1.81-.95 0-1.55.636-1.753 1.81zM8 11.586c.553.13.998.51.998 1.145 0 .759-.576 1.269-1.418 1.269H4v-5h3.15c.813 0 1.35.461 1.35 1.154 0 .524-.248.905-.5 1.05V11.586zM4 10h2.1c.385 0 .65-.256.65-.576 0-.32-.265-.576-.65-.576H4v1.152zm0 1.5h2.418c.428 0 .732.282.732.659 0 .378-.304.659-.732.659H4V11.5z"/></svg>
+      Behance
+    </a>
+    <a href="https://www.linkedin.com/in/salmanshaikh14" target="_blank" class="soc s-li">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 23.222 24 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+    <a href="http://pinterest.com/salmanshaikh14992" target="_blank" class="soc s-pi">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+      Pinterest
+    </a>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <div class="f-logo">S<span>.</span>Shaikh</div>
+  <p class="f-made">made with ❤ & caffeine ☕</p>
+  <p class="f-copy">© 2025 Salman Shaikh · Navi Mumbai, India</p>
+</footer>
+
+<!-- ─── MODAL ─────────────────────────────────────────────────── -->
+<div class="modal" id="modal">
+  <button class="modal-close" onclick="closeModal()">✕</button>
+  <div class="modal-inner">
+    <div class="modal-accent" id="mAccent"></div>
+    <div class="modal-cat" id="mCat"></div>
+    <h2 class="modal-title" id="mTitle"></h2>
+    <img class="modal-cover" id="mCover" src="" alt=""/>
+    <div class="modal-gallery" id="mGallery"></div>
+    <div class="modal-meta">
+      <div class="mmeta"><label>Client</label><p id="mClient"></p></div>
+      <div class="mmeta"><label>Role</label><p id="mRole"></p></div>
+      <div class="mmeta"><label>Tools</label><p id="mTools"></p></div>
+      <div class="mmeta"><label>Year</label><p id="mYear"></p></div>
+    </div>
+    <div class="ms"><h3 id="ms1l" style="color:var(--yellow)">Overview</h3><p id="ms1"></p></div>
+    <div class="ms"><h3 id="ms2l" style="color:var(--pink)">Creative Concept</h3><p id="ms2"></p></div>
+    <div class="ms"><h3 id="ms3l" style="color:var(--green)">Design Approach</h3><p id="ms3"></p></div>
+    <div class="ms"><h3 id="ms4l" style="color:var(--blue)">Outcome / Impact</h3><p id="ms4"></p></div>
+    <div class="modal-footer-nav">
+      <div class="mnav" onclick="navModal(-1)">← Prev</div>
+      <a class="mbehance" id="mBehanceLink" href="#" target="_blank">View on Behance ↗</a>
+      <div class="mnav" onclick="navModal(1)">Next →</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =============================================================
+   ██████╗ ██████╗  ██████╗      ██╗███████╗ ██████╗████████╗
+   ██╔══██╗██╔══██╗██╔═══██╗     ██║██╔════╝██╔════╝╚══██╔══╝
+   ██████╔╝██████╔╝██║   ██║     ██║█████╗  ██║        ██║
+   ██╔═══╝ ██╔══██╗██║   ██║██   ██║██╔══╝  ██║        ██║
+   ██║     ██║  ██║╚██████╔╝╚█████╔╝███████╗╚██████╗   ██║
+   ╚═╝     ╚═╝  ╚═╝ ╚═════╝  ╚════╝ ╚══════╝ ╚═════╝   ╚═╝
+
+  ┌──────────────────────────────────────────────────────────────┐
+  │  ★ TO ADD A NEW PROJECT — just add a new object to the      │
+  │    PROJECTS array below. Copy the template at the bottom.   │
+  │                                                              │
+  │  ★ TO CHANGE YOUR ACCENT COLORS — edit the "accent" field   │
+  │    of any project, or change the color constants at top.    │
+  │                                                              │
+  │  ★ TO ADD MORE GALLERY IMAGES — add URLs to the "gallery"   │
+  │    array inside any project object.                          │
+  └──────────────────────────────────────────────────────────────┘
+============================================================= */
+
+// ─── COLOR PALETTE ──────────────────────────────────────────────
+const COLORS = {
+  pink  : '#FF2D78',
+  yellow: '#FFE600',
+  green : '#00FFB3',
+  blue  : '#3D8EFF',
+  orange: '#FF6B2B',
+  purple: '#BF5FFF',
+};
+
+// ─── FILTER CATEGORIES ──────────────────────────────────────────
+// Add new category here if you add a project with a new category
+const CATEGORIES = [
+  { key: 'all',      label: 'All Projects' },
+  { key: 'campaign', label: 'Campaign'      },
+  { key: 'brand',    label: 'Brand'         },
+  { key: 'digital',  label: 'Digital'       },
+  { key: 'social',   label: 'Social Media'  },
+  { key: 'film',     label: 'Film / Motion' },
+];
+
+// ─── SKILLS DATA ────────────────────────────────────────────────
+const SKILLS = [
+  { icon:'🎯', name:'Creative Direction', color:COLORS.pink,   n:'01', desc:'Leading creative strategy from brief to final pixel — ensuring every decision serves the big idea.' },
+  { icon:'🎨', name:'Art Direction',      color:COLORS.yellow, n:'02', desc:'Visual control across photography, typography, layout. Aesthetics that communicate with intention.' },
+  { icon:'📡', name:'Campaign Dev',       color:COLORS.green,  n:'03', desc:'Full-funnel campaign thinking — concept, messaging hierarchy, and multi-channel asset production.' },
+  { icon:'✦',  name:'Brand Identity',    color:COLORS.blue,   n:'04', desc:'Building visual brand systems that are distinctive, scalable, and emotionally resonant.' },
+  { icon:'🖥', name:'Digital Design',    color:COLORS.orange, n:'05', desc:'Social systems, e-commerce content, digital campaign assets — built for performance and beauty.' },
+  { icon:'📖', name:'Visual Storytell.', color:COLORS.purple, n:'06', desc:'Brand narratives into compelling visual essays — across still image, motion, and long-form content.' },
+  { icon:'📱', name:'Social Media',      color:COLORS.pink,   n:'07', desc:'Platform-native content strategies combining cultural relevance with strong visual craft.' },
+  { icon:'⬡',  name:'UI Design',        color:COLORS.green,  n:'08', desc:'Interfaces that balance visual elegance with intuitive usability — where form meets function.' },
+];
+
+/* =============================================================
+   ★ ★ ★  P R O J E C T S   D A T A   A R R A Y  ★ ★ ★
+   ─────────────────────────────────────────────────────────────
+   ADD A NEW PROJECT BY COPYING THE TEMPLATE BELOW AND PASTING
+   IT BEFORE THE CLOSING ] OF THIS ARRAY.
+   
+   TEMPLATE:
+   {
+     id      : 13,                          // next number
+     title   : "Project Name",
+     category: "campaign",                  // campaign|brand|digital|social|film
+     year    : "2025",
+     client  : "Client Name",
+     role    : "Creative Director",
+     tools   : "Photoshop, Illustrator",
+     cover   : "https://URL_TO_COVER_IMAGE",
+     gallery : [                            // add as many images as you want
+       "https://URL_TO_IMAGE_1",
+       "https://URL_TO_IMAGE_2",
+     ],
+     behanceUrl: "https://www.behance.net/gallery/XXXXXXX/project-name",
+     summary : "2-3 line project overview text.",
+     concept : "Creative concept description.",
+     approach: "Design approach description.",
+     outcome : "Result / impact description.",
+     accent  : "#FF2D78",                   // hex color for this card's theme
+     span    : 8,                           // grid columns: 4, 6, 7, 8 or 12
+   },
+   ─────────────────────────────────────────────────────────────
+============================================================= */
+
+const PROJECTS = [
+  {
+    id      : 1,
+    title   : "KPMG — Make the Difference",
+    category: "campaign",
+    year    : "2025",
+    client  : "KPMG",
+    role    : "Creative Director",
+    tools   : "Adobe Photoshop, Adobe Firefly, Adobe Illustrator",
+    cover   : "https://mir-s3-cdn-cf.behance.net/projects/808/c228fc224379609.Y3JvcCwyNTYyLDIwMDQsMTc3LDEyNg.jpg",
+    gallery : [
+      "https://mir-s3-cdn-cf.behance.net/projects/808/c228fc224379609.Y3JvcCwyNTYyLDIwMDQsMTc3LDEyNg.jpg",
+    ],
+    behanceUrl: "https://www.behance.net/gallery/224379609/KPMG-MAKE-THE-DIFFERENCE",
+    summary : "A bold employer-branding campaign for one of the Big Four, positioning KPMG as a destination for talent that wants to create meaningful change.",
+    concept : "The core idea — 'Make the Difference' — is visualised through strong typographic compositions and high-contrast imagery that speaks to ambition, purpose, and collective momentum.",
+    approach: "Leveraged a restrained yet powerful visual language: minimal copy, maximum visual weight. Each asset was designed to communicate clarity and confidence — qualities that mirror KPMG's brand ethos.",
+    outcome : "The campaign unified internal and external communications under a single visual system, strengthening KPMG's talent positioning across digital and print touchpoints.",
+    accent  : COLORS.blue,
+    span    : 8,
+  },
+  {
+    id      : 2,
+    title   : "The Estée Lauder Companies",
+    category: "brand",
+    year    : "2025",
+    client  : "Estée Lauder",
+    role    : "Art Director",
+    tools   : "Adobe Photoshop, Adobe Illustrator",
+    cover   : "https://mir-s3-cdn-cf.behance.net/projects/808/f424e1244412365.Y3JvcCwxMzA0LDEwMjAsMzgsNTE.jpg",
+    gallery : [
+      "https://mir-s3-cdn-cf.behance.net/projects/808/f424e1244412365.Y3JvcCwxMzA0LDEwMjAsMzgsNTE.jpg",
+    ],
+    behanceUrl: "https://www.behance.net/gallery/244412365/The-Este-Lauder-Companies-Inc",
+    summary : "A prestige-focused visual identity project for one of the world's most iconic beauty conglomerates, crafted to echo luxury, refinement, and timeless elegance.",
+    concept : "Drawing from Estée Lauder's heritage of beauty and aspiration, the design language uses classic typography, editorial photography, and a palette that evokes timeless luxury.",
+    approach: "A grid-based layout system ensures visual consistency across digital storefronts, print collateral, and social — maintaining premium perception at every touchpoint.",
+    outcome : "Elevated the brand's digital-first presence while maintaining the premium perception global consumers associate with Estée Lauder.",
+    accent  : COLORS.purple,
+    span    : 4,
+  },
+  {
+    id      : 3,
+    title   : "Amazon A+ — Unilever",
+    category: "digital",
+    year    : "2025",
+    client  : "Unilever / Amazon India",
+    role    : "Creative Director",
+    tools   : "Adobe Photoshop, Adobe Illustrator",
+    cover   : "https://mir-s3-cdn-cf.behance.net/projects/808/9d80ad224379303.Y3JvcCw4MDgsNjMyLDY0LDA.jpg",
+    gallery : [
+      "https://mir-s3-cdn-cf.behance.net/projects/808/9d80ad224379303.Y3JvcCw4MDgsNjMyLDY0LDA.jpg",
+    ],
+    behanceUrl: "https://www.behance.net/gallery/224379303/Amazon-A-Unilever",
+    summary : "Enhanced product content (A+ pages) for Unilever's portfolio on Amazon India — designed for conversion through storytelling-first visual design.",
+    concept : "Moving beyond spec sheets into aspirational lifestyle narratives — translating complex product benefits into scannable, visually compelling e-commerce content.",
+    approach: "Each A+ module built around a three-part rhythm: hook, benefit, proof. Typography and imagery guide the eye to reduce purchase hesitation.",
+    outcome : "Elevated brand perception on the Amazon platform, contributing to stronger discoverability and consumer engagement across Unilever's portfolio.",
+    accent  : COLORS.orange,
+    span    : 4,
+  },
+  {
+    id      : 4,
+    title   : "Britannia — Digital",
+    category: "digital",
+    year    : "2022",
+    client  : "Britannia Industries",
+    role    : "Art Director",
+    tools   : "Adobe Photoshop, Illustrator, After Effects",
+    cover   : "https://mir-s3-cdn-cf.behance.net/projects/808/6bf0a6138037145.Y3JvcCwxMjAwLDkzOCwwLDEzMA.jpg",
+    gallery : [
+      "https://mir-s3-cdn-cf.behance.net/projects/808/6bf0a6138037145.Y3JvcCwxMjAwLDkzOCwwLDEzMA.jpg",
+    ],
+    behanceUrl: "https://www.behance.net/gallery/138037145/Britannia-Digital",
+    summary : "A digital-first campaign for India's most loved biscuit brand — marrying warmth, nostalgia, and modern creative energy into a cohesive digital presence.",
+    concept : "Britannia is synonymous with everyday joy. The visual strategy leaned into vibrant colour, playful composition, and a confident typographic voice that felt simultaneously timeless and contemporary.",
+    approach: "A suite of digital assets spanning social media, web banners, and video thumbnails — each maintaining visual DNA while adapting to format-specific needs.",
+    outcome : "Strengthened Britannia's digital-native identity, aligning established brand equity with the expectations of a younger, digitally engaged audience.",
+    accent  : COLORS.yellow,
+    span    : 8,
+  },
+  {
+    id      : 5,
+    title   : "Phab — Holi Campaign",
+    category: "campaign",
+    year    : "2021",
+    client  : "Phab",
+    role    : "Art Director",
+    tools   : "Adobe Photoshop, Adobe Illustrator",
+    cover   : "https://mir-s3-cdn-cf.behance.net/projects/808/2f36c1119571849.Y3JvcCwxMzgwLDEwODAsMTQwLDA.jpg",
+    gallery : [
+      "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/edde32119571849.60a0a04082d87.jpg",
+      "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/a888e4119571849.60a09fc08a04d.jpg",
+      "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/12487a119571849.60a09fc089857.jpg",
+      "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/b9dc08119571849.60a09fc08a575.jpg",
+    ],
+    behanceUrl: "https://www.behance.net/gallery/119571849/Phab-Holi",
+    summary : "A vibrant, culturally resonant Holi campaign for Phab — capturing the spirit of celebration while staying true to the brand's energetic identity.",
+    concept : "Holi is energy — colour, movement, joy — perfectly aligned with Phab's brand personality. The visual strategy fused festive exuberance with athletic energy.",
+    approach: "High-saturation photography paired with bold typography and explosive colour overlays created an unmistakably festive visual system across digital and outdoor applications.",
+    outcome : "The campaign drove significant social engagement, with imagery that felt authentic to the festival while amplifying Phab's positioning as a vibrant lifestyle brand.",
+    accent  : COLORS.pink,
+    span    : 6,
+  },
+  {
+    id      : 6,
+    title   : "Sarover — Social Media",
+    category: "social",
+    year    : "2021",
+    client  : "Sarover Hotels",
+    role    : "Creative Director",
+    tools   : "Adobe Photoshop, Illustrator, InDesign",
+    cover   : "https://mir-s3-cdn-cf.behance.net/projects/808/174c9f122402799.Y3JvcCwxMDgxLDg0NSwwLDExNw.jpg",
+    gallery : [
+      "https://mir-s3-cdn-cf.behance.net/projects/808/174c9f122402799.Y3JvcCwxMDgxLDg0NSwwLDExNw.jpg",
+    ],
+    behanceUrl: "https://www.behance.net/gallery/122402799/Sarover-Social-Media",
+    summary : "A social media visual identity for Sarover Hotels — translating the warmth of hospitality into an aspirational, scroll-stopping content system.",
+    concept : "Hospitality demands visual warmth and aspiration in equal measure. The creative system for Sarover was built around rich, immersive photography and a sophisticated palette evoking comfort and elegance.",
+    approach: "Developed a modular content framework — grid templates, story formats, and carousel structures — enabling consistent visual output while allowing creative flexibility per post.",
+    outcome : "Elevated Sarover's social presence among travel and lifestyle audiences, increasing content engagement and brand recognition.",
+    accent  : COLORS.orange,
+    span    : 6,
+  },
+  {
+    id      : 7,
+    title   : "Ruh — The Soul (Film)",
+    category: "film",
+    year    : "2021",
+    client  : "Independent",
+    role    : "Creative Director",
+    tools   : "Adobe Photoshop, Premiere Pro, After Effects",
+    cover   : "https://mir-s3-cdn-cf.behance.net/projects/808/af75af116836681.Y3JvcCwxNDIwLDExMTEsMTU0LDA.jpg",
+    gallery : [
+      "https://mir-s3-cdn-cf.behance.net/projects/808/af75af116836681.Y3JvcCwxNDIwLDExMTEsMTU0LDA.jpg",
+    ],
+    behanceUrl: "https://www.behance.net/gallery/116836681/Ruh-The-Soul-Film",
+    summary : "An evocative short-film concept rooted in introspection — a visual essay exploring the quiet intersections of identity, spirituality, and modern existence.",
+    concept : "'Ruh' (Arabic for 'soul') served as both subject and structure. The visual language was deliberately meditative: slow motion, symbolic imagery, and a muted yet emotionally potent colour palette.",
+    approach: "Every frame was treated as a still image first — ensuring that even in motion, the cinematographic quality remained striking. Typography was minimal and purposeful.",
+    outcome : "An ambitious independent project demonstrating the intersection of art direction and cinematic storytelling — strengthening capability in long-form visual narrative.",
+    accent  : COLORS.purple,
+    span    : 5,
+  },
+  {
+    id      : 8,
+    title   : "Visa — Tap to Pay",
+    category: "campaign",
+    year    : "2019",
+    client  : "Visa India",
+    role    : "Art Director (Isobar India)",
+    tools   : "Adobe Photoshop, Illustrator, Premiere Pro, After Effects",
+    cover   : "https://mir-s3-cdn-cf.behance.net/projects/808/2e1bf479240671.Y3JvcCwzMDM3LDIzNzYsMTI0MCww.png",
+    gallery : [
+      "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/c5787279240671.60d975d832e60.png",
+    ],
+    behanceUrl: "https://www.behance.net/gallery/79240671/Tap-to-pay-with-Visa-Just-like-that-India",
+    summary : "Art direction on Visa India's contactless payment campaign — produced by Isobar India in collaboration with Offroad Films. Making invisible technology feel intuitive and trustworthy.",
+    concept : "Making invisible technology feel tangible and trustworthy. The visual answer: foreground human moments — the ease, speed, and confidence of a single tap.",
+    approach: "Adapted the global Visa creative framework with culturally specific imagery and copy, ensuring resonance with Indian consumers while maintaining Visa's international brand standards. Agency: Isobar India. Director: Azim Moollan.",
+    outcome : "Contributed to Visa India's awareness push for contactless payments at a pivotal moment in the country's digital payments revolution.",
+    accent  : COLORS.blue,
+    span    : 7,
+  },
+  {
+    id      : 9,
+    title   : "Pizza Hut — Topical Social",
+    category: "social",
+    year    : "2021",
+    client  : "Pizza Hut India",
+    role    : "Art Director",
+    tools   : "Adobe Photoshop, Adobe Illustrator",
+    cover   : "https://mir-s3-cdn-cf.behance.net/projects/808/81d8be115301285.Y3JvcCw0NTgsMzU4LDM2LDMy.png",
+    gallery : [
+      "https://mir-s3-cdn-cf.behance.net/projects/808/81d8be115301285.Y3JvcCw0NTgsMzU4LDM2LDMy.png",
+    ],
+    behanceUrl: "https://www.behance.net/gallery/115301285/Pizza-Hut-Topical-Social",
+    summary : "Culturally reactive topical posts for Pizza Hut India — riding cultural moments with wit, speed, and strong visual craft.",
+    concept : "Topical content demands rapid creative thinking without sacrificing quality. The strategy: anchor each post in a universally understood cultural reference while laddering back to Pizza Hut's indulgent, fun brand personality.",
+    approach: "Developed a quick-turn creative template system allowing high-speed production without compromising visual quality — so every post felt intentional, never reactive.",
+    outcome : "Built a reputation for culturally aware, creatively sharp content that drove strong organic reach and positive brand sentiment.",
+    accent  : COLORS.orange,
+    span    : 4,
+  },
+  {
+    id      : 10,
+    title   : "Pantaloons — Gifted Rakhi",
+    category: "campaign",
+    year    : "2021",
+    client  : "Pantaloons Fashion",
+    role    : "Art Director",
+    tools   : "Adobe Photoshop, Adobe Illustrator",
+    cover   : "https://mir-s3-cdn-cf.behance.net/projects/808/33b4a2115298813.Y3JvcCwxMzgwLDEwODAsMjcwLDA.jpg",
+    gallery : [
+      "https://mir-s3-cdn-cf.behance.net/projects/808/33b4a2115298813.Y3JvcCwxMzgwLDEwODAsMjcwLDA.jpg",
+    ],
+    behanceUrl: "https://www.behance.net/gallery/115298813/Pantaloons-The-Gifted-Rakhi",
+    summary : "A heartfelt Raksha Bandhan campaign for Pantaloons — turning the act of gifting into a visual celebration of sibling love, fashion, and joyful togetherness.",
+    concept : "'The Gifted Rakhi' positioned fashion gifting as an extension of emotional generosity, combining warm sibling imagery with Pantaloons' vibrant fashion aesthetic.",
+    approach: "Aspirational lifestyle photography direction combined with bold graphic elements — creating assets that felt celebratory, emotionally resonant, and purchase-inspiring.",
+    outcome : "Successfully drove festive season traffic and reinforced Pantaloons as the go-to fashion destination for gifting occasions.",
+    accent  : COLORS.pink,
+    span    : 8,
+  },
+  {
+    id      : 11,
+    title   : "Pantaloons — Spring 2019",
+    category: "brand",
+    year    : "2019",
+    client  : "Pantaloons Fashion",
+    role    : "Art Director",
+    tools   : "Adobe Photoshop, Lightroom, Illustrator",
+    cover   : "https://mir-s3-cdn-cf.behance.net/projects/808/df198590664183.Y3JvcCwyMDYyLDE2MTMsODYsMzMx.jpg",
+    gallery : [
+      "https://mir-s3-cdn-cf.behance.net/projects/808/df198590664183.Y3JvcCwyMDYyLDE2MTMsODYsMzMx.jpg",
+    ],
+    behanceUrl: "https://www.behance.net/gallery/90664183/Pantaloons-Spring-Collection-2019",
+    summary : "A seasonal fashion campaign for Pantaloons' Spring 2019 collection — balancing optimistic colour energy with editorial-grade photography and clean, aspirational design.",
+    concept : "Spring is renewal, colour, and lightness. The campaign embraced airy compositions, fresh palettes, and movement-infused photography to capture the season's optimism.",
+    approach: "Complete campaign system: hero imagery, product-led compositions, and typographic treatments — calibrated to work across print, in-store, and digital environments simultaneously.",
+    outcome : "Delivered a cohesive, season-appropriate campaign that elevated Pantaloons' fashion credibility and drove strong footfall during the spring retail season.",
+    accent  : COLORS.green,
+    span    : 4,
+  },
+  {
+    id      : 12,
+    title   : "Sir Drinksalot — Branding",
+    category: "brand",
+    year    : "2017",
+    client  : "Sir Drinksalot, Malad Mumbai",
+    role    : "Creative Collaborator (Macaroni Media Co.)",
+    tools   : "Adobe Photoshop, Adobe Illustrator",
+    cover   : "https://mir-s3-cdn-cf.behance.net/projects/808/8118ea53072469.Y3JvcCw3MjIsNTY1LDM1MCwxMTU1.jpg",
+    gallery : [
+      "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/a1074e53072469.5926d28e0f3e5.jpg",
+    ],
+    behanceUrl: "https://www.behance.net/gallery/53072469/Sir-Drinksalot-(Malad-Mumbai)",
+    summary : "Full brand identity for Sir Drinksalot — a craft beverage bar in Malad, Mumbai — merging British typographic heritage with raw Mumbai street energy.",
+    concept : "The brand needed character and stories. The visual identity drew from British typographic heritage while layering in local Mumbai energy, creating something genuinely hybrid and memorable.",
+    approach: "Complete brand system: logo, typography, colour palette, menu design, and environmental graphics — each element contributing to an immersive brand experience.",
+    outcome : "Became a recognisable fixture in the Malad hospitality scene, earning 2,424 appreciations on Behance — the highest-appreciated project in the portfolio.",
+    accent  : COLORS.yellow,
+    span    : 8,
+  },
+
+  /* ─── PASTE YOUR NEW PROJECTS HERE ─────────────────────────── */
+
+]; // ← END OF PROJECTS ARRAY — don't delete this
+
+/* =============================================================
+   RENDER ENGINE — you don't need to edit anything below here
+============================================================= */
+
+// ─── CURSOR ──────────────────────────────────────────────────────
+const cur = document.getElementById('cur');
+const cur2 = document.getElementById('cur2');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+function tickCursor(){
+  cur.style.cssText=`left:${mx}px;top:${my}px`;
+  rx+=(mx-rx)*.11;ry+=(my-ry)*.11;
+  cur2.style.cssText=`left:${rx}px;top:${ry}px`;
+  requestAnimationFrame(tickCursor);
+}
+tickCursor();
+document.querySelectorAll('a,button,.pcard,.fbtn,.brand-tag,.skill-card,.mnav,.soc').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+
+// ─── NAV ─────────────────────────────────────────────────────────
+const nav = document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>60));
+
+// ─── MOBILE MENU ─────────────────────────────────────────────────
+function toggleMenu(){
+  const links = document.querySelector('.nav-links');
+  const open = links.style.display==='flex';
+  links.style.cssText = open ? '' :
+    'display:flex;flex-direction:column;position:fixed;top:70px;left:0;right:0;background:rgba(8,8,8,.97);padding:32px 24px;gap:20px;border-bottom:1px solid rgba(255,255,255,.07);z-index:999;backdrop-filter:blur(20px)';
+}
+
+// ─── BUILD FILTERS ────────────────────────────────────────────────
+function buildFilters(){
+  const bar = document.getElementById('filterBar');
+  CATEGORIES.forEach(c=>{
+    const b = document.createElement('button');
+    b.className='fbtn'+(c.key==='all'?' on':'');
+    b.textContent=c.label;
+    b.dataset.filter=c.key;
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      filterProjects(c.key);
+    });
+    bar.appendChild(b);
+  });
+}
+
+// ─── BUILD PROJECT GRID ───────────────────────────────────────────
+// Grid span logic: creates a visually dynamic mosaic
+const SPAN_MAP = {8:8,7:7,6:6,5:5,4:4,12:12};
+function buildGrid(){
+  const grid = document.getElementById('projectGrid');
+  grid.innerHTML='';
+  PROJECTS.forEach((p,i)=>{
+    const span = SPAN_MAP[p.span]||6;
+    const card = document.createElement('div');
+    card.className='pcard rv';
+    card.style.cssText=`grid-column:span ${span};aspect-ratio:${span>=8?'16/9':span>=6?'4/3':'3/4'};--card-accent:${p.accent}`;
+    card.dataset.category=p.category;
+    card.dataset.id=p.id;
+    card.innerHTML=`
+      <img class="pcard-img" src="${p.cover}" alt="${p.title}" loading="lazy"/>
+      <div class="pcard-num">#${String(i+1).padStart(2,'0')}</div>
+      <div class="pcard-strip"><p class="strip-title">${p.title}</p></div>
+      <div class="pcard-overlay">
+        <div class="ov-cat">${p.category.toUpperCase()} · ${p.year}</div>
+        <div class="ov-title">${p.title}</div>
+        <button class="ov-btn" onclick="openModal(${p.id})">Open Case Study →</button>
+      </div>`;
+    card.addEventListener('click',()=>openModal(p.id));
+    grid.appendChild(card);
+  });
+  observeRV();
+}
+
+// ─── FILTER ───────────────────────────────────────────────────────
+function filterProjects(cat){
+  document.querySelectorAll('.pcard').forEach(card=>{
+    const match = cat==='all'||card.dataset.category===cat;
+    card.style.opacity = match?'1':'0.2';
+    card.style.pointerEvents = match?'all':'none';
+    card.style.transition='opacity .4s';
+  });
+}
+
+// ─── BUILD SKILLS ─────────────────────────────────────────────────
+function buildSkills(){
+  const grid = document.getElementById('skillsGrid');
+  SKILLS.forEach(s=>{
+    const el = document.createElement('div');
+    el.className='skill-card rv';
+    el.dataset.n=s.n;
+    el.style.setProperty('--sk-color',s.color);
+    el.innerHTML=`<div class="sk-icon">${s.icon}</div><div class="sk-name">${s.name}</div><div class="sk-desc">${s.desc}</div>`;
+    grid.appendChild(el);
+  });
+}
+
+// ─── MODAL ───────────────────────────────────────────────────────
+let currentProjId = null;
+const modal = document.getElementById('modal');
+
+function openModal(id){
+  const p = PROJECTS.find(x=>x.id===id);
+  if(!p) return;
+  currentProjId = id;
+
+  document.getElementById('mAccent').style.background=p.accent;
+  document.getElementById('mCat').style.color=p.accent;
+  document.getElementById('mCat').textContent=`${p.category.toUpperCase()} · ${p.year} · ${p.client}`;
+  document.getElementById('mTitle').textContent=p.title;
+  document.getElementById('mCover').src=p.cover;
+  document.getElementById('mCover').alt=p.title;
+  document.getElementById('mClient').textContent=p.client;
+  document.getElementById('mRole').textContent=p.role;
+  document.getElementById('mTools').textContent=p.tools;
+  document.getElementById('mYear').textContent=p.year;
+  document.getElementById('ms1').textContent=p.summary;
+  document.getElementById('ms2').textContent=p.concept;
+  document.getElementById('ms3').textContent=p.approach;
+  document.getElementById('ms4').textContent=p.outcome;
+  document.getElementById('mBehanceLink').href=p.behanceUrl;
+
+  // gallery — skip cover since it's shown above
+  const gal = document.getElementById('mGallery');
+  gal.innerHTML='';
+  const extra = p.gallery.filter(u=>u!==p.cover);
+  if(extra.length>0){
+    extra.forEach(url=>{
+      const img=document.createElement('img');
+      img.src=url; img.loading='lazy'; img.alt=p.title;
+      gal.appendChild(img);
+    });
+  }
+  gal.style.display = extra.length>0 ? 'grid' : 'none';
+
+  modal.classList.add('open');
+  modal.scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  modal.classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function navModal(dir){
+  const idx = PROJECTS.findIndex(x=>x.id===currentProjId);
+  const next = (idx+dir+PROJECTS.length)%PROJECTS.length;
+  openModal(PROJECTS[next].id);
+}
+
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{
+  if(!modal.classList.contains('open'))return;
+  if(e.key==='Escape')closeModal();
+  if(e.key==='ArrowLeft')navModal(-1);
+  if(e.key==='ArrowRight')navModal(1);
+});
+
+// ─── SCROLL REVEAL ────────────────────────────────────────────────
+function observeRV(){
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}});
+  },{threshold:.08});
+  document.querySelectorAll('.rv:not(.vis)').forEach(el=>io.observe(el));
+}
+
+// ─── INIT ────────────────────────────────────────────────────────
+buildFilters();
+buildGrid();
+buildSkills();
+observeRV();
+</script>
+</body>
+</html>
