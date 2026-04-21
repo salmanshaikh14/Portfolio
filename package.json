@@ -1,0 +1,27 @@
+{
+  "name": "salman-shaikh-portfolio",
+  "version": "1.0.0",
+  "description": "Salman Shaikh — Creative Director & Art Director Portfolio",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/salmanshaikh14/Portfolio.git"
+  },
+  "keywords": [
+    "portfolio",
+    "creative-director",
+    "art-director"
+  ],
+  "author": "Salman Shaikh",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/salmanshaikh14/Portfolio/issues"
+  },
+  "homepage": "https://github.com/salmanshaikh14/Portfolio#readme",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.0.0"
+  }
+}
