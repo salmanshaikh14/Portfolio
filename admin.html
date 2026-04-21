@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Portfolio CMS — Salman Shaikh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;500;600;700&family=Fraunces:ital,wght@0,300;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0a0a0a; --bg2:#111; --bg3:#181818; --bg4:#1e1e1e;
+  --line:rgba(255,255,255,0.08); --line2:rgba(255,255,255,0.04);
+  --text:#F0EBE2; --muted:rgba(240,235,226,0.45); --faint:rgba(240,235,226,0.12);
+  --accent:#C8FF00; --danger:#FF3A1A; --warn:#FFB700; --ok:#00FFB3;
+  --f-body:'Barlow',sans-serif; --f-cond:'Barlow Condensed',sans-serif; --f-display:'Fraunces',serif;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:15px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;font-family:var(--f-body)}
+input,textarea,select{font-family:var(--f-body)}
+
+/* ── LOCK SCREEN ─────────────────────────────────────────────── */
+.lock{
+  position:fixed;inset:0;z-index:9000;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+}
+.lock.hidden{display:none}
+.lock-box{width:100%;max-width:400px;padding:0 24px;text-align:center}
+.lock-logo{font-family:var(--f-display);font-size:32px;font-weight:300;color:var(--text);margin-bottom:8px}
+.lock-logo em{font-style:italic;color:var(--accent)}
+.lock-sub{font-family:var(--f-cond);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:48px}
+.lock-label{display:block;font-family:var(--f-cond);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;text-align:left}
+.lock-input{
+  width:100%;padding:14px 18px;background:var(--bg3);border:1px solid var(--line);border-radius:3px;
+  color:var(--text);font-size:16px;outline:none;
+  transition:border-color .25s;margin-bottom:16px;
+}
+.lock-input:focus{border-color:var(--accent)}
+.lock-btn{
+  width:100%;padding:14px;background:var(--accent);color:var(--bg);
+  font-family:var(--f-cond);font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  border-radius:3px;transition:opacity .2s;margin-bottom:12px;
+}
+.lock-btn:hover{opacity:.9}
+.lock-err{color:var(--danger);font-family:var(--f-cond);font-size:12px;letter-spacing:.1em;min-height:20px}
+.lock-hint{font-size:12px;color:var(--faint);margin-top:24px}
+.lock-hint code{color:var(--muted)}
+
+/* ── APP SHELL ───────────────────────────────────────────────── */
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* ── SIDEBAR ─────────────────────────────────────────────────── */
+.sidebar{
+  width:240px;flex-shrink:0;
+  background:var(--bg2);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;
+  height:100%;
+}
+.sb-head{padding:24px 20px;border-bottom:1px solid var(--line)}
+.sb-logo{font-family:var(--f-display);font-size:20px;font-weight:300;line-height:1}
+.sb-logo em{font-style:italic;color:var(--accent)}
+.sb-tag{font-family:var(--f-cond);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.sb-nav{flex:1;padding:16px 0;overflow-y:auto}
+.sb-section{font-family:var(--f-cond);font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);padding:0 20px;margin:16px 0 6px}
+.sb-item{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 20px;
+  font-family:var(--f-cond);font-size:14px;font-weight:500;letter-spacing:.06em;
+  color:var(--muted);transition:color .2s,background .2s;
+  border-left:2px solid transparent;
+}
+.sb-item:hover{color:var(--text);background:rgba(255,255,255,0.03)}
+.sb-item.active{color:var(--accent);border-left-color:var(--accent);background:rgba(200,255,0,0.04)}
+.sb-item .icon{width:18px;text-align:center;font-size:15px;flex-shrink:0}
+.sb-count{
+  margin-left:auto;
+  font-family:var(--f-cond);font-size:11px;font-weight:600;
+  background:rgba(200,255,0,0.12);color:var(--accent);
+  padding:2px 8px;border-radius:100px;
+}
+.sb-foot{padding:16px 20px;border-top:1px solid var(--line)}
+.sb-viewsite{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 16px;border:1px solid var(--line);border-radius:3px;
+  font-family:var(--f-cond);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);width:100%;justify-content:center;
+  transition:border-color .25s,color .25s;
+}
+.sb-viewsite:hover{border-color:var(--accent);color:var(--accent)}
+.sb-logout{
+  display:flex;align-items:center;justify-content:center;
+  margin-top:8px;font-family:var(--f-cond);font-size:11px;letter-spacing:.12em;
+  color:var(--faint);width:100%;padding:8px;
+  transition:color .2s;
+}
+.sb-logout:hover{color:var(--danger)}
+
+/* ── MAIN CONTENT ────────────────────────────────────────────── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{
+  height:60px;padding:0 32px;
+  border-bottom:1px solid var(--line);background:var(--bg2);
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+}
+.topbar-title{font-family:var(--f-cond);font-size:18px;font-weight:600;letter-spacing:.06em;color:var(--text)}
+.topbar-actions{display:flex;gap:10px;align-items:center}
+.btn{
+  padding:9px 20px;border-radius:3px;
+  font-family:var(--f-cond);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  transition:all .2s;display:flex;align-items:center;gap:8px;
+}
+.btn-primary{background:var(--accent);color:var(--bg)}
+.btn-primary:hover{opacity:.88;transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--line);color:var(--muted)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-danger{background:rgba(255,58,26,.12);border:1px solid rgba(255,58,26,.2);color:var(--danger)}
+.btn-danger:hover{background:rgba(255,58,26,.2)}
+.btn-sm{padding:6px 14px;font-size:11px}
+
+.content{flex:1;overflow-y:auto;padding:32px}
+
+/* ── VIEWS ───────────────────────────────────────────────────── */
+.view{display:none}
+.view.active{display:block}
+
+/* ── DASHBOARD ───────────────────────────────────────────────── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.stat-card{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:24px 20px}
+.stat-card .num{font-family:var(--f-display);font-size:44px;font-weight:300;color:var(--accent);line-height:1}
+.stat-card .lbl{font-family:var(--f-cond);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.stat-card .sub{font-size:12px;color:var(--faint);margin-top:4px}
+
+.quick-actions{margin-bottom:32px}
+.section-title{font-family:var(--f-cond);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.qa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.qa-card{
+  background:var(--bg2);border:1px solid var(--line);border-radius:4px;
+  padding:20px;transition:border-color .25s,background .25s;cursor:pointer;
+  display:flex;align-items:center;gap:14px;
+}
+.qa-card:hover{border-color:var(--accent);background:rgba(200,255,0,0.03)}
+.qa-icon{width:40px;height:40px;border-radius:3px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.qa-text .qa-t{font-family:var(--f-cond);font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--text)}
+.qa-text .qa-s{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* ── PROJECT TABLE ───────────────────────────────────────────── */
+.table-header{display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.search-input{
+  flex:1;min-width:200px;max-width:300px;
+  padding:9px 16px;background:var(--bg3);border:1px solid var(--line);border-radius:3px;
+  color:var(--text);font-size:14px;outline:none;
+  transition:border-color .25s;
+}
+.search-input:focus{border-color:var(--accent)}
+.search-input::placeholder{color:var(--faint)}
+.cat-filter{
+  padding:9px 14px;background:var(--bg3);border:1px solid var(--line);border-radius:3px;
+  color:var(--muted);font-family:var(--f-cond);font-size:13px;font-weight:500;letter-spacing:.08em;
+  outline:none;transition:border-color .25s;
+}
+.cat-filter:focus{border-color:var(--accent)}
+
+.proj-table{background:var(--bg2);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.proj-thead{
+  display:grid;grid-template-columns:48px 1fr 120px 80px 80px 80px 120px;
+  padding:12px 20px;border-bottom:1px solid var(--line);
+  font-family:var(--f-cond);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);
+}
+.proj-row{
+  display:grid;grid-template-columns:48px 1fr 120px 80px 80px 80px 120px;
+  padding:14px 20px;border-bottom:1px solid var(--line2);
+  align-items:center;transition:background .2s;
+}
+.proj-row:last-child{border-bottom:none}
+.proj-row:hover{background:rgba(255,255,255,.02)}
+.proj-thumb{width:36px;height:36px;border-radius:3px;object-fit:cover;flex-shrink:0}
+.proj-name{
+  display:flex;flex-direction:column;gap:3px;padding-right:16px;
+  overflow:hidden;
+}
+.proj-name .pn{font-size:14px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proj-name .pc{font-family:var(--f-cond);font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{
+  display:inline-flex;padding:3px 10px;border-radius:100px;
+  font-family:var(--f-cond);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+}
+.badge-campaign{background:rgba(61,142,255,.12);color:#3D8EFF}
+.badge-brand{background:rgba(191,95,255,.12);color:#BF5FFF}
+.badge-digital{background:rgba(255,107,43,.12);color:#FF6B2B}
+.badge-social{background:rgba(0,255,179,.12);color:#00FFB3}
+.badge-film{background:rgba(255,183,0,.12);color:#FFB700}
+.badge-other{background:rgba(200,255,0,.1);color:#C8FF00}
+.year-cell{font-family:var(--f-cond);font-size:13px;color:var(--muted)}
+.feat-toggle{
+  width:36px;height:20px;border-radius:100px;border:1px solid var(--line);background:var(--bg3);
+  position:relative;cursor:pointer;transition:background .25s,border-color .25s;
+}
+.feat-toggle.on{background:rgba(200,255,0,.15);border-color:var(--accent)}
+.feat-toggle::after{
+  content:'';position:absolute;top:3px;left:3px;
+  width:12px;height:12px;border-radius:50%;background:var(--muted);
+  transition:transform .25s,background .25s;
+}
+.feat-toggle.on::after{transform:translateX(16px);background:var(--accent)}
+.row-actions{display:flex;gap:6px;align-items:center}
+.row-btn{
+  padding:5px 10px;border-radius:3px;
+  font-family:var(--f-cond);font-size:11px;font-weight:600;letter-spacing:.1em;
+  transition:all .2s;
+}
+.row-edit{border:1px solid var(--line);color:var(--muted)}
+.row-edit:hover{border-color:var(--accent);color:var(--accent)}
+.row-del{border:1px solid transparent;color:var(--faint)}
+.row-del:hover{border-color:rgba(255,58,26,.3);color:var(--danger);background:rgba(255,58,26,.06)}
+
+/* ── FORM PANEL ──────────────────────────────────────────────── */
+.form-panel{max-width:860px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+.form-grid.full{grid-template-columns:1fr}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg label{font-family:var(--f-cond);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.fg .hint{font-size:11px;color:var(--faint)}
+.fi{
+  padding:11px 16px;background:var(--bg3);border:1px solid var(--line);border-radius:3px;
+  color:var(--text);font-size:14px;outline:none;transition:border-color .25s;
+  width:100%;
+}
+.fi:focus{border-color:var(--accent)}
+.fi::placeholder{color:var(--faint)}
+textarea.fi{resize:vertical;min-height:80px;line-height:1.6}
+select.fi{appearance:none;cursor:pointer}
+.color-row{display:flex;align-items:center;gap:10px}
+.color-swatch{width:36px;height:36px;border-radius:3px;border:1px solid var(--line);cursor:pointer;flex-shrink:0}
+.color-presets{display:flex;gap:6px;flex-wrap:wrap}
+.cp{width:24px;height:24px;border-radius:3px;cursor:pointer;border:2px solid transparent;transition:border-color .2s;flex-shrink:0}
+.cp:hover,.cp.sel{border-color:#fff}
+
+/* gallery builder */
+.gallery-list{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.gallery-item{display:flex;align-items:center;gap:10px;background:var(--bg3);padding:8px 12px;border-radius:3px;border:1px solid var(--line)}
+.gi-thumb{width:48px;height:36px;border-radius:2px;object-fit:cover;flex-shrink:0;background:var(--bg4)}
+.gi-url{flex:1;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gi-rm{color:var(--faint);font-size:14px;transition:color .2s;background:none;border:none;padding:4px;flex-shrink:0}
+.gi-rm:hover{color:var(--danger)}
+.add-img-row{display:flex;gap:8px}
+.add-img-input{flex:1;padding:9px 14px;background:var(--bg3);border:1px solid var(--line);border-radius:3px;color:var(--text);font-size:13px;outline:none;transition:border-color .2s}
+.add-img-input:focus{border-color:var(--accent)}
+.add-img-input::placeholder{color:var(--faint)}
+.add-img-btn{padding:9px 16px;background:var(--bg3);border:1px solid var(--line);border-radius:3px;color:var(--muted);font-family:var(--f-cond);font-size:12px;font-weight:600;letter-spacing:.1em;transition:all .2s}
+.add-img-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+.form-actions{display:flex;gap:12px;padding-top:24px;border-top:1px solid var(--line);margin-top:8px;align-items:center}
+.form-status{font-family:var(--f-cond);font-size:12px;letter-spacing:.1em;color:var(--ok);opacity:0;transition:opacity .4s}
+.form-status.show{opacity:1}
+
+/* ── SETTINGS VIEW ───────────────────────────────────────────── */
+.settings-section{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:24px;margin-bottom:20px}
+.ss-title{font-family:var(--f-cond);font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.danger-zone{border-color:rgba(255,58,26,.2)}
+.danger-zone .ss-title{color:var(--danger)}
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line2)}
+.setting-row:last-child{border-bottom:none}
+.sr-label{font-size:14px;color:var(--text)}
+.sr-desc{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* ── TOAST ───────────────────────────────────────────────────── */
+.toast{
+  position:fixed;bottom:32px;right:32px;z-index:8000;
+  padding:14px 20px;border-radius:4px;
+  font-family:var(--f-cond);font-size:13px;font-weight:600;letter-spacing:.1em;
+  color:var(--bg);
+  transform:translateY(16px);opacity:0;
+  transition:transform .35s var(--ease),opacity .35s;
+  pointer-events:none;
+}
+.toast.show{transform:none;opacity:1}
+.toast.ok{background:var(--ok)}
+.toast.err{background:var(--danger);color:#fff}
+.toast.warn{background:var(--warn);color:var(--bg)}
+
+/* ── CONFIRM DIALOG ──────────────────────────────────────────── */
+.confirm-bg{position:fixed;inset:0;z-index:7000;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.confirm-bg.open{opacity:1;pointer-events:all}
+.confirm-box{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:32px;max-width:420px;width:90%}
+.confirm-title{font-family:var(--f-cond);font-size:18px;font-weight:600;letter-spacing:.08em;color:var(--text);margin-bottom:12px}
+.confirm-body{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:28px}
+.confirm-actions{display:flex;gap:10px;justify-content:flex-end}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────── */
+@media(max-width:900px){
+  .sidebar{width:200px}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .proj-thead,.proj-row{grid-template-columns:48px 1fr 100px 70px 120px}
+  .proj-row>.year-cell,.proj-thead>*:nth-child(4){display:none}
+}
+@media(max-width:680px){
+  .app{flex-direction:column}
+  .sidebar{width:100%;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+  .sb-nav{display:flex;padding:0;overflow-x:auto}
+  .sb-item{padding:12px 16px;border-left:none;border-bottom:2px solid transparent;white-space:nowrap}
+  .sb-item.active{border-bottom-color:var(--accent);border-left:none}
+  .main{height:calc(100vh - 120px)}
+  .form-grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .proj-thead,.proj-row{grid-template-columns:36px 1fr 110px}
+  .proj-row>.cat-cell,.proj-row>.year-cell,.proj-row>.feat-cell,.proj-thead>*:nth-child(3),.proj-thead>*:nth-child(4),.proj-thead>*:nth-child(5){display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ── LOCK SCREEN ─────────────────────────────────────────────── -->
+<div class="lock" id="lock">
+  <div class="lock-box">
+    <div class="lock-logo">Salman <em>Shaikh</em></div>
+    <div class="lock-sub">Portfolio CMS · Admin Access</div>
+    <label class="lock-label">Password</label>
+    <input class="lock-input" type="password" id="lockPwd" placeholder="Enter admin password" autocomplete="current-password"/>
+    <button class="lock-btn" onclick="unlock()">Unlock Dashboard</button>
+    <div class="lock-err" id="lockErr"></div>
+    <div class="lock-hint">Default password: <code>salman2025</code><br/>Change it in Settings after login.</div>
+  </div>
+</div>
+
+<!-- ── APP ────────────────────────────────────────────────────── -->
+<div class="app" id="app" style="display:none">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <div class="sb-logo">Portfolio <em>CMS</em></div>
+      <div class="sb-tag">Salman Shaikh</div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-section">Main</div>
+      <a class="sb-item active" onclick="showView('dashboard')" href="#">
+        <span class="icon">◈</span> Dashboard
+      </a>
+      <a class="sb-item" onclick="showView('projects')" href="#">
+        <span class="icon">⊞</span> All Projects
+        <span class="sb-count" id="sbCount">0</span>
+      </a>
+      <a class="sb-item" onclick="showView('new')" href="#">
+        <span class="icon">＋</span> Add Project
+      </a>
+      <div class="sb-section">Site</div>
+      <a class="sb-item" onclick="showView('hero')" href="#">
+        <span class="icon">⬡</span> Hero Banners
+      </a>
+      <a class="sb-item" onclick="showView('settings')" href="#">
+        <span class="icon">⚙</span> Settings
+      </a>
+    </nav>
+    <div class="sb-foot">
+      <a href="index.html" class="sb-viewsite" target="_blank">↗ View Portfolio</a>
+      <button class="sb-logout" onclick="logout()">Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="topTitle">Dashboard</div>
+      <div class="topbar-actions" id="topActions"></div>
+    </div>
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <div class="view active" id="view-dashboard">
+        <div class="stats-row" id="statsRow"></div>
+        <div class="quick-actions">
+          <div class="section-title">Quick Actions</div>
+          <div class="qa-grid">
+            <div class="qa-card" onclick="showView('new')">
+              <div class="qa-icon">＋</div>
+              <div class="qa-text"><div class="qa-t">Add New Project</div><div class="qa-s">Upload to portfolio</div></div>
+            </div>
+            <div class="qa-card" onclick="showView('projects')">
+              <div class="qa-icon">⊞</div>
+              <div class="qa-text"><div class="qa-t">Manage Projects</div><div class="qa-s">Edit, reorder, delete</div></div>
+            </div>
+            <div class="qa-card" onclick="showView('hero')">
+              <div class="qa-icon">⬡</div>
+              <div class="qa-text"><div class="qa-t">Hero Banners</div><div class="qa-s">Choose featured work</div></div>
+            </div>
+            <div class="qa-card" onclick="exportData()">
+              <div class="qa-icon">⬇</div>
+              <div class="qa-text"><div class="qa-t">Export Data</div><div class="qa-s">Download JSON backup</div></div>
+            </div>
+            <div class="qa-card" onclick="document.getElementById('importFile').click()">
+              <div class="qa-icon">⬆</div>
+              <div class="qa-text"><div class="qa-t">Import Data</div><div class="qa-s">Restore from backup</div></div>
+            </div>
+            <div class="qa-card" onclick="window.open('index.html','_blank')">
+              <div class="qa-icon">↗</div>
+              <div class="qa-text"><div class="qa-t">View Live Site</div><div class="qa-s">Open in new tab</div></div>
+            </div>
+          </div>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)"/>
+        </div>
+        <div class="section-title">Recent Projects</div>
+        <div class="proj-table" id="dashRecent"></div>
+      </div>
+
+      <!-- ALL PROJECTS -->
+      <div class="view" id="view-projects">
+        <div class="table-header">
+          <input type="text" class="search-input" id="searchInput" placeholder="Search projects…" oninput="renderTable()"/>
+          <select class="cat-filter" id="catFilter" onchange="renderTable()">
+            <option value="">All Categories</option>
+            <option value="campaign">Campaign</option>
+            <option value="brand">Brand</option>
+            <option value="digital">Digital</option>
+            <option value="social">Social Media</option>
+            <option value="film">Film</option>
+          </select>
+        </div>
+        <div class="proj-table">
+          <div class="proj-thead">
+            <span></span><span>Project</span><span>Category</span>
+            <span>Year</span><span>Featured</span><span></span><span>Actions</span>
+          </div>
+          <div id="projTableBody"></div>
+        </div>
+      </div>
+
+      <!-- ADD / EDIT PROJECT -->
+      <div class="view" id="view-new">
+        <div class="form-panel" id="formPanel">
+          <input type="hidden" id="editId"/>
+          <div class="form-grid">
+            <div class="fg">
+              <label>Project Title *</label>
+              <input class="fi" id="fTitle" placeholder="e.g. KPMG — Make the Difference"/>
+            </div>
+            <div class="fg">
+              <label>Client Name *</label>
+              <input class="fi" id="fClient" placeholder="e.g. KPMG"/>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="fg">
+              <label>Category *</label>
+              <select class="fi" id="fCat">
+                <option value="campaign">Campaign</option>
+                <option value="brand">Brand</option>
+                <option value="digital">Digital</option>
+                <option value="social">Social Media</option>
+                <option value="film">Film / Motion</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Year *</label>
+              <input class="fi" id="fYear" placeholder="e.g. 2025" maxlength="4"/>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="fg">
+              <label>Your Role</label>
+              <input class="fi" id="fRole" placeholder="e.g. Creative Director"/>
+            </div>
+            <div class="fg">
+              <label>Tools Used</label>
+              <input class="fi" id="fTools" placeholder="e.g. Photoshop, Illustrator"/>
+            </div>
+          </div>
+          <div class="form-grid full">
+            <div class="fg">
+              <label>Behance URL</label>
+              <input class="fi" id="fBehance" placeholder="https://www.behance.net/gallery/…"/>
+            </div>
+          </div>
+          <div class="form-grid full" style="margin-bottom:0">
+            <div class="fg">
+              <label>Cover Image URL *</label>
+              <input class="fi" id="fCover" placeholder="https://…image.jpg" oninput="previewCover()"/>
+              <span class="hint">Direct image URL. Use Behance CDN links or any public image URL.</span>
+            </div>
+          </div>
+          <div style="margin-bottom:24px;margin-top:8px">
+            <img id="coverPreview" src="" alt="" style="width:100%;max-height:200px;object-fit:cover;border-radius:3px;border:1px solid var(--line);display:none"/>
+          </div>
+          <div class="fg" style="margin-bottom:24px">
+            <label>Accent Colour</label>
+            <div class="color-row">
+              <input type="color" class="color-swatch" id="fAccent" value="#C8FF00"/>
+              <div class="color-presets">
+                <div class="cp" style="background:#C8FF00" title="#C8FF00" onclick="setColor('#C8FF00')"></div>
+                <div class="cp" style="background:#FF3A1A" title="#FF3A1A" onclick="setColor('#FF3A1A')"></div>
+                <div class="cp" style="background:#3D8EFF" title="#3D8EFF" onclick="setColor('#3D8EFF')"></div>
+                <div class="cp" style="background:#00FFB3" title="#00FFB3" onclick="setColor('#00FFB3')"></div>
+                <div class="cp" style="background:#BF5FFF" title="#BF5FFF" onclick="setColor('#BF5FFF')"></div>
+                <div class="cp" style="background:#FFB700" title="#FFB700" onclick="setColor('#FFB700')"></div>
+                <div class="cp" style="background:#FF6B2B" title="#FF6B2B" onclick="setColor('#FF6B2B')"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gallery -->
+          <div class="fg" style="margin-bottom:24px">
+            <label>Project Gallery Images</label>
+            <span class="hint" style="margin-bottom:8px">Add interior project images (shown in case study modal)</span>
+            <div class="gallery-list" id="galleryList"></div>
+            <div class="add-img-row">
+              <input class="add-img-input" id="newImgUrl" placeholder="Paste image URL and click Add"/>
+              <button class="add-img-btn" onclick="addGalleryImg()">＋ Add</button>
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--line);margin-bottom:24px"/>
+          <div class="section-title" style="margin-bottom:20px">Case Study Copy</div>
+
+          <div class="form-grid full">
+            <div class="fg">
+              <label>Project Summary (2–3 lines) *</label>
+              <textarea class="fi" id="fSummary" rows="3" placeholder="Brief overview of the project scope and goal…"></textarea>
+            </div>
+          </div>
+          <div class="form-grid full">
+            <div class="fg">
+              <label>Creative Concept</label>
+              <textarea class="fi" id="fConcept" rows="3" placeholder="The core idea and creative thinking behind the work…"></textarea>
+            </div>
+          </div>
+          <div class="form-grid full">
+            <div class="fg">
+              <label>Design Approach</label>
+              <textarea class="fi" id="fApproach" rows="3" placeholder="How you executed the concept — process, decisions, methods…"></textarea>
+            </div>
+          </div>
+          <div class="form-grid full">
+            <div class="fg">
+              <label>Outcome / Impact</label>
+              <textarea class="fi" id="fOutcome" rows="3" placeholder="Results, reception, business impact…"></textarea>
+            </div>
+          </div>
+          <div class="form-grid full">
+            <div class="fg">
+              <label>Featured in Hero Slider?</label>
+              <select class="fi" id="fFeatured">
+                <option value="false">No — show in work list only</option>
+                <option value="true">Yes — include in hero banner</option>
+              </select>
+              <span class="hint">Up to 5 featured projects rotate in the hero carousel.</span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" onclick="saveProject()">Save Project</button>
+            <button class="btn btn-ghost" onclick="resetForm();showView('projects')">Cancel</button>
+            <span class="form-status" id="formStatus">✓ Saved successfully</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO BANNERS -->
+      <div class="view" id="view-hero">
+        <p style="color:var(--muted);font-size:14px;margin-bottom:24px;max-width:560px">
+          Toggle which projects appear in the homepage hero carousel. Up to 5 featured projects rotate automatically.
+          The order in the list below determines the slide order.
+        </p>
+        <div class="proj-table" id="heroTable"></div>
+        <div style="margin-top:20px;font-family:var(--f-cond);font-size:11px;letter-spacing:.12em;color:var(--faint)">
+          Changes are saved automatically and reflected on the portfolio immediately.
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="view" id="view-settings">
+        <div class="settings-section">
+          <div class="ss-title">Password</div>
+          <div class="form-grid" style="max-width:500px">
+            <div class="fg">
+              <label>New Password</label>
+              <input class="fi" type="password" id="newPwd" placeholder="Enter new password"/>
+            </div>
+            <div class="fg">
+              <label>Confirm Password</label>
+              <input class="fi" type="password" id="confPwd" placeholder="Confirm new password"/>
+            </div>
+          </div>
+          <button class="btn btn-ghost" onclick="changePassword()">Update Password</button>
+        </div>
+        <div class="settings-section">
+          <div class="ss-title">Data Management</div>
+          <div class="setting-row">
+            <div><div class="sr-label">Export Portfolio Data</div><div class="sr-desc">Download all project data as a JSON file for backup.</div></div>
+            <button class="btn btn-ghost btn-sm" onclick="exportData()">Export JSON</button>
+          </div>
+          <div class="setting-row">
+            <div><div class="sr-label">Import Portfolio Data</div><div class="sr-desc">Restore from a previously exported JSON backup.</div></div>
+            <button class="btn btn-ghost btn-sm" onclick="document.getElementById('importFile').click()">Import JSON</button>
+          </div>
+        </div>
+        <div class="settings-section danger-zone">
+          <div class="ss-title">⚠ Danger Zone</div>
+          <div class="setting-row">
+            <div><div class="sr-label" style="color:var(--danger)">Reset to Default Projects</div><div class="sr-desc">Removes all CMS edits and restores the original Behance projects.</div></div>
+            <button class="btn btn-danger btn-sm" onclick="confirmReset()">Reset Data</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- CONFIRM DIALOG -->
+<div class="confirm-bg" id="confirmBg">
+  <div class="confirm-box">
+    <div class="confirm-title" id="confirmTitle">Confirm Action</div>
+    <div class="confirm-body" id="confirmBody">Are you sure?</div>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" onclick="closeConfirm()">Cancel</button>
+      <button class="btn btn-danger" id="confirmOk" onclick="">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   DEFAULT PROJECTS — same as index.html (fallback if no localStorage)
+═══════════════════════════════════════════════════════════════ */
+const DEFAULT_PROJECTS = [
+  {id:1,featured:true,title:"KPMG — Make the Difference",category:"campaign",year:"2025",client:"KPMG",role:"Creative Director",tools:"Photoshop, Firefly, Illustrator",accent:"#3D8EFF",cover:"https://mir-s3-cdn-cf.behance.net/projects/808/c228fc224379609.Y3JvcCwyNTYyLDIwMDQsMTc3LDEyNg.jpg",gallery:["https://mir-s3-cdn-cf.behance.net/projects/808/c228fc224379609.Y3JvcCwyNTYyLDIwMDQsMTc3LDEyNg.jpg"],behanceUrl:"https://www.behance.net/gallery/224379609/KPMG-MAKE-THE-DIFFERENCE",summary:"A bold employer-branding campaign for one of the Big Four.",concept:"'Make the Difference' visualised through strong typographic compositions.",approach:"Restrained yet powerful visual language — minimal copy, maximum visual weight.",outcome:"Unified internal and external communications under a single visual system."},
+  {id:2,featured:true,title:"Visa — Tap to Pay",category:"campaign",year:"2019",client:"Visa India",role:"Art Director (Isobar India)",tools:"Photoshop, Illustrator, Premiere, After Effects",accent:"#C8FF00",cover:"https://mir-s3-cdn-cf.behance.net/projects/808/2e1bf479240671.Y3JvcCwzMDM3LDIzNzYsMTI0MCww.png",gallery:["https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/c5787279240671.60d975d832e60.png"],behanceUrl:"https://www.behance.net/gallery/79240671/Tap-to-pay-with-Visa-Just-like-that-India",summary:"Art direction on Visa India's contactless payment campaign.",concept:"Foregrounding human moments — the ease, speed, confidence of a single tap.",approach:"Adapted Visa's global creative with culturally specific Indian imagery.",outcome:"Contributed to Visa India's contactless payment awareness push."},
+  {id:3,featured:true,title:"Phab — Holi Campaign",category:"campaign",year:"2021",client:"Phab",role:"Art Director",tools:"Photoshop, Illustrator",accent:"#FF3A1A",cover:"https://mir-s3-cdn-cf.behance.net/projects/808/2f36c1119571849.Y3JvcCwxMzgwLDEwODAsMTQwLDA.jpg",gallery:["https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/edde32119571849.60a0a04082d87.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/a888e4119571849.60a09fc08a04d.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/12487a119571849.60a09fc089857.jpg","https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/b9dc08119571849.60a09fc08a575.jpg"],behanceUrl:"https://www.behance.net/gallery/119571849/Phab-Holi",summary:"A vibrant Holi campaign for Phab — festive energy meets athletic identity.",concept:"Holi energy fused with Phab's lifestyle brand personality.",approach:"High-saturation photography with bold typography and colour overlays.",outcome:"Strong social engagement — authentic to Holi, amplifying Phab's positioning."},
+  {id:4,featured:true,title:"Sir Drinksalot — Brand Identity",category:"brand",year:"2017",client:"Sir Drinksalot, Mumbai",role:"Creative Collaborator",tools:"Photoshop, Illustrator",accent:"#FFB700",cover:"https://mir-s3-cdn-cf.behance.net/projects/808/8118ea53072469.Y3JvcCw3MjIsNTY1LDM1MCwxMTU1.jpg",gallery:["https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/a1074e53072469.5926d28e0f3e5.jpg"],behanceUrl:"https://www.behance.net/gallery/53072469/Sir-Drinksalot-(Malad-Mumbai)",summary:"Full brand identity for Sir Drinksalot — craft bar in Malad, Mumbai.",concept:"British typographic heritage layered with Mumbai street energy.",approach:"Complete brand system: logo, typography, palette, menu, environmental graphics.",outcome:"2,424 Behance appreciations — highest in the portfolio."},
+  {id:5,featured:false,title:"The Estée Lauder Companies",category:"brand",year:"2025",client:"Estée Lauder",role:"Art Director",tools:"Photoshop, Illustrator",accent:"#BF5FFF",cover:"https://mir-s3-cdn-cf.behance.net/projects/808/f424e1244412365.Y3JvcCwxMzA0LDEwMjAsMzgsNTE.jpg",gallery:["https://mir-s3-cdn-cf.behance.net/projects/808/f424e1244412365.Y3JvcCwxMzA0LDEwMjAsMzgsNTE.jpg"],behanceUrl:"https://www.behance.net/gallery/244412365/The-Este-Lauder-Companies-Inc",summary:"Prestige visual identity for one of the world's most iconic beauty conglomerates.",concept:"Heritage of beauty and aspiration — classic typography and editorial photography.",approach:"Grid-based system for consistency across digital, print, and social.",outcome:"Elevated digital-first presence while maintaining premium perception."},
+  {id:6,featured:false,title:"Amazon A+ — Unilever",category:"digital",year:"2025",client:"Unilever / Amazon India",role:"Creative Director",tools:"Photoshop, Illustrator",accent:"#FF6B2B",cover:"https://mir-s3-cdn-cf.behance.net/projects/808/9d80ad224379303.Y3JvcCw4MDgsNjMyLDY0LDA.jpg",gallery:["https://mir-s3-cdn-cf.behance.net/projects/808/9d80ad224379303.Y3JvcCw4MDgsNjMyLDY0LDA.jpg"],behanceUrl:"https://www.behance.net/gallery/224379303/Amazon-A-Unilever",summary:"A+ pages for Unilever on Amazon India — conversion through storytelling.",concept:"Moving beyond spec sheets into aspirational lifestyle narratives.",approach:"Three-part rhythm: hook, benefit, proof — guiding the eye to reduce friction.",outcome:"Elevated brand perception and stronger Amazon discoverability."},
+  {id:7,featured:false,title:"Britannia — Digital Campaign",category:"digital",year:"2022",client:"Britannia Industries",role:"Art Director",tools:"Photoshop, Illustrator, After Effects",accent:"#00FFB3",cover:"https://mir-s3-cdn-cf.behance.net/projects/808/6bf0a6138037145.Y3JvcCwxMjAwLDkzOCwwLDEzMA.jpg",gallery:["https://mir-s3-cdn-cf.behance.net/projects/808/6bf0a6138037145.Y3JvcCwxMjAwLDkzOCwwLDEzMA.jpg"],behanceUrl:"https://www.behance.net/gallery/138037145/Britannia-Digital",summary:"Digital-first campaign for India's most loved biscuit brand.",concept:"Britannia is everyday joy — vibrant colour and playful composition.",approach:"Suite of digital assets maintaining visual DNA across all formats.",outcome:"Connected established brand equity with a younger digital audience."},
+  {id:8,featured:false,title:"Sarover — Social Media",category:"social",year:"2021",client:"Sarover Hotels",role:"Creative Director",tools:"Photoshop, Illustrator, InDesign",accent:"#3D8EFF",cover:"https://mir-s3-cdn-cf.behance.net/projects/808/174c9f122402799.Y3JvcCwxMDgxLDg0NSwwLDExNw.jpg",gallery:["https://mir-s3-cdn-cf.behance.net/projects/808/174c9f122402799.Y3JvcCwxMDgxLDg0NSwwLDExNw.jpg"],behanceUrl:"https://www.behance.net/gallery/122402799/Sarover-Social-Media",summary:"Social media identity for Sarover Hotels — hospitality warmth made scroll-stopping.",concept:"Rich immersive photography evoking comfort, elegance, and the aspiration of travel.",approach:"Modular content framework — consistent yet creatively flexible across formats.",outcome:"Elevated social presence among travel audiences, increasing engagement."},
+  {id:9,featured:false,title:"Ruh — The Soul (Film)",category:"film",year:"2021",client:"Independent",role:"Creative Director",tools:"Photoshop, Premiere Pro, After Effects",accent:"#BF5FFF",cover:"https://mir-s3-cdn-cf.behance.net/projects/808/af75af116836681.Y3JvcCwxNDIwLDExMTEsMTU0LDA.jpg",gallery:["https://mir-s3-cdn-cf.behance.net/projects/808/af75af116836681.Y3JvcCwxNDIwLDExMTEsMTU0LDA.jpg"],behanceUrl:"https://www.behance.net/gallery/116836681/Ruh-The-Soul-Film",summary:"An evocative short-film concept exploring identity, spirituality, and modern existence.",concept:"'Ruh' (soul) — deliberate, meditative visual language: slow motion and symbolic imagery.",approach:"Every frame treated as a still image first. Typography minimal and purposeful.",outcome:"Demonstrated the intersection of art direction and cinematic storytelling."},
+  {id:10,featured:false,title:"Pizza Hut — Topical Social",category:"social",year:"2021",client:"Pizza Hut India",role:"Art Director",tools:"Photoshop, Illustrator",accent:"#FF3A1A",cover:"https://mir-s3-cdn-cf.behance.net/projects/808/81d8be115301285.Y3JvcCw0NTgsMzU4LDM2LDMy.png",gallery:["https://mir-s3-cdn-cf.behance.net/projects/808/81d8be115301285.Y3JvcCw0NTgsMzU4LDM2LDMy.png"],behanceUrl:"https://www.behance.net/gallery/115301285/Pizza-Hut-Topical-Social",summary:"Culturally reactive topical posts for Pizza Hut India.",concept:"Anchor each post in a universal cultural reference while laddering to brand personality.",approach:"Quick-turn template system for high-speed production without sacrificing quality.",outcome:"Strong organic reach through culturally aware, creatively sharp content."},
+  {id:11,featured:false,title:"Pantaloons — Gifted Rakhi",category:"campaign",year:"2021",client:"Pantaloons Fashion",role:"Art Director",tools:"Photoshop, Illustrator",accent:"#FFB700",cover:"https://mir-s3-cdn-cf.behance.net/projects/808/33b4a2115298813.Y3JvcCwxMzgwLDEwODAsMjcwLDA.jpg",gallery:["https://mir-s3-cdn-cf.behance.net/projects/808/33b4a2115298813.Y3JvcCwxMzgwLDEwODAsMjcwLDA.jpg"],behanceUrl:"https://www.behance.net/gallery/115298813/Pantaloons-The-Gifted-Rakhi",summary:"Raksha Bandhan campaign for Pantaloons — gifting as joyful togetherness.",concept:"Fashion gifting as emotional generosity — warm imagery meets vibrant aesthetic.",approach:"Aspirational lifestyle photography with celebratory graphic elements.",outcome:"Drove festive season traffic — Pantaloons as the fashion gifting destination."},
+  {id:12,featured:false,title:"Pantaloons — Spring 2019",category:"brand",year:"2019",client:"Pantaloons Fashion",role:"Art Director",tools:"Photoshop, Lightroom, Illustrator",accent:"#00FFB3",cover:"https://mir-s3-cdn-cf.behance.net/projects/808/df198590664183.Y3JvcCwyMDYyLDE2MTMsODYsMzMx.jpg",gallery:["https://mir-s3-cdn-cf.behance.net/projects/808/df198590664183.Y3JvcCwyMDYyLDE2MTMsODYsMzMx.jpg"],behanceUrl:"https://www.behance.net/gallery/90664183/Pantaloons-Spring-Collection-2019",summary:"Spring 2019 fashion campaign — optimistic colour with editorial photography.",concept:"Spring is renewal and lightness — airy compositions, fresh palettes, movement.",approach:"Complete campaign system for print, in-store, and digital simultaneously.",outcome:"Elevated fashion credibility and drove footfall during the spring season."},
+];
+
+/* ═══════════════════════════════════════════════════════════════
+   STORAGE LAYER
+═══════════════════════════════════════════════════════════════ */
+const STORAGE_KEY = 'salman_portfolio_projects';
+const PWD_KEY = 'salman_cms_pwd';
+const SESSION_KEY = 'salman_cms_session';
+const DEFAULT_PWD = 'salman2025';
+
+function getProjects() {
+  try { const s=localStorage.getItem(STORAGE_KEY); if(s) return JSON.parse(s); } catch(e){}
+  return JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+}
+function saveProjects(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+function getPassword() {
+  return localStorage.getItem(PWD_KEY) || DEFAULT_PWD;
+}
+let PROJECTS = getProjects();
+
+/* ═══════════════════════════════════════════════════════════════
+   AUTH
+═══════════════════════════════════════════════════════════════ */
+function init() {
+  if (sessionStorage.getItem(SESSION_KEY) === '1') {
+    showApp();
+  }
+}
+function unlock() {
+  const pwd = document.getElementById('lockPwd').value;
+  if (pwd === getPassword()) {
+    sessionStorage.setItem(SESSION_KEY, '1');
+    showApp();
+  } else {
+    document.getElementById('lockErr').textContent = 'Incorrect password. Try again.';
+    document.getElementById('lockPwd').value = '';
+    document.getElementById('lockPwd').focus();
+  }
+}
+document.getElementById('lockPwd').addEventListener('keydown', e => { if(e.key==='Enter') unlock(); });
+function logout() {
+  sessionStorage.removeItem(SESSION_KEY);
+  location.reload();
+}
+function showApp() {
+  document.getElementById('lock').classList.add('hidden');
+  document.getElementById('app').style.display = 'flex';
+  refreshAll();
+}
+function changePassword() {
+  const np = document.getElementById('newPwd').value;
+  const cp = document.getElementById('confPwd').value;
+  if (!np) return toast('Enter a new password', 'err');
+  if (np !== cp) return toast('Passwords do not match', 'err');
+  if (np.length < 6) return toast('Password must be at least 6 characters', 'warn');
+  localStorage.setItem(PWD_KEY, np);
+  document.getElementById('newPwd').value = '';
+  document.getElementById('confPwd').value = '';
+  toast('Password updated successfully', 'ok');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   VIEW ROUTING
+═══════════════════════════════════════════════════════════════ */
+const VIEWS = { dashboard:'Dashboard', projects:'All Projects', new:'Add Project', hero:'Hero Banners', settings:'Settings' };
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  document.querySelectorAll('.sb-item').forEach(i => { if(i.getAttribute('onclick')?.includes(`'${name}'`)) i.classList.add('active'); });
+  document.getElementById('topTitle').textContent = VIEWS[name] || name;
+  // setup top actions
+  const ta = document.getElementById('topActions');
+  ta.innerHTML = '';
+  if (name === 'projects') {
+    const b = document.createElement('button');
+    b.className = 'btn btn-primary';
+    b.innerHTML = '＋ Add Project';
+    b.onclick = () => { resetForm(); showView('new'); };
+    ta.appendChild(b);
+  }
+  if (name === 'new') {
+    const t = document.getElementById('editId').value;
+    document.getElementById('topTitle').textContent = t ? 'Edit Project' : 'Add Project';
+  }
+  renderView(name);
+}
+function renderView(name) {
+  if (name === 'dashboard') renderDashboard();
+  if (name === 'projects') renderTable();
+  if (name === 'hero') renderHeroTable();
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════════════════════════════ */
+function renderDashboard() {
+  PROJECTS = getProjects();
+  const featured = PROJECTS.filter(p=>p.featured).length;
+  const cats = [...new Set(PROJECTS.map(p=>p.category))].length;
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat-card"><div class="num">${PROJECTS.length}</div><div class="lbl">Total Projects</div><div class="sub">In portfolio</div></div>
+    <div class="stat-card"><div class="num">${featured}</div><div class="lbl">Hero Featured</div><div class="sub">In carousel</div></div>
+    <div class="stat-card"><div class="num">${cats}</div><div class="lbl">Categories</div><div class="sub">Types of work</div></div>
+    <div class="stat-card"><div class="num">${PROJECTS.filter(p=>p.year==='2025').length}</div><div class="lbl">This Year</div><div class="sub">2025 projects</div></div>`;
+  document.getElementById('sbCount').textContent = PROJECTS.length;
+  // recent 5
+  const rec = document.getElementById('dashRecent');
+  rec.innerHTML = '';
+  PROJECTS.slice(-5).reverse().forEach(p => {
+    const row = buildProjectRow(p, true);
+    rec.appendChild(row);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PROJECT TABLE
+═══════════════════════════════════════════════════════════════ */
+function renderTable() {
+  PROJECTS = getProjects();
+  const q = (document.getElementById('searchInput')?.value||'').toLowerCase();
+  const cat = document.getElementById('catFilter')?.value||'';
+  const filtered = PROJECTS.filter(p =>
+    (!q || p.title.toLowerCase().includes(q) || p.client.toLowerCase().includes(q)) &&
+    (!cat || p.category === cat)
+  );
+  const body = document.getElementById('projTableBody');
+  body.innerHTML = '';
+  if (!filtered.length) {
+    body.innerHTML = '<div style="padding:32px;text-align:center;color:var(--faint);font-family:var(--f-cond);letter-spacing:.1em">No projects found</div>';
+    return;
+  }
+  filtered.forEach(p => body.appendChild(buildProjectRow(p, false)));
+}
+
+function buildProjectRow(p, mini) {
+  const catBadge = `<span class="badge badge-${p.category}">${p.category}</span>`;
+  const row = document.createElement('div');
+  row.className = 'proj-row';
+  row.innerHTML = `
+    <img class="proj-thumb" src="${p.cover}" alt="${p.title}" loading="lazy"/>
+    <div class="proj-name"><div class="pn">${p.title}</div><div class="pc">${p.client}</div></div>
+    <div class="cat-cell">${catBadge}</div>
+    <div class="year-cell">${p.year}</div>
+    <div class="feat-cell"><button class="feat-toggle ${p.featured?'on':''}" onclick="toggleFeatured(${p.id},this)" title="Featured in hero"></button></div>
+    <div></div>
+    <div class="row-actions">
+      <button class="row-btn row-edit" onclick="editProject(${p.id})">Edit</button>
+      <button class="row-btn row-del" onclick="deleteProject(${p.id})" title="Delete">✕</button>
+    </div>`;
+  return row;
+}
+
+function toggleFeatured(id, btn) {
+  PROJECTS = getProjects();
+  const p = PROJECTS.find(x=>x.id===id);
+  if (!p) return;
+  const on = !p.featured;
+  const featCount = PROJECTS.filter(x=>x.featured).length;
+  if (on && featCount >= 5) return toast('Max 5 featured projects in hero carousel', 'warn');
+  p.featured = on;
+  saveProjects(PROJECTS);
+  btn.classList.toggle('on', on);
+  toast(on ? 'Added to hero carousel' : 'Removed from hero carousel', 'ok');
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO TABLE
+═══════════════════════════════════════════════════════════════ */
+function renderHeroTable() {
+  PROJECTS = getProjects();
+  const tbl = document.getElementById('heroTable');
+  tbl.innerHTML = '';
+  PROJECTS.forEach(p => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line2)';
+    row.innerHTML = `
+      <img src="${p.cover}" alt="" style="width:60px;height:44px;object-fit:cover;border-radius:3px;flex-shrink:0"/>
+      <div style="flex:1;overflow:hidden">
+        <div style="font-size:14px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.title}</div>
+        <div style="font-family:var(--f-cond);font-size:11px;letter-spacing:.12em;color:var(--muted)">${p.category.toUpperCase()} · ${p.year}</div>
+      </div>
+      <div style="font-family:var(--f-cond);font-size:12px;color:${p.featured?'var(--ok)':'var(--faint)'};margin-right:8px">${p.featured?'● HERO':'○'}</div>
+      <button class="feat-toggle ${p.featured?'on':''}" onclick="toggleFeatured(${p.id},this);renderHeroTable()" title="Toggle hero"></button>`;
+    tbl.appendChild(row);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FORM — ADD / EDIT
+═══════════════════════════════════════════════════════════════ */
+let galleryUrls = [];
+
+function resetForm() {
+  document.getElementById('editId').value = '';
+  document.getElementById('fTitle').value = '';
+  document.getElementById('fClient').value = '';
+  document.getElementById('fCat').value = 'campaign';
+  document.getElementById('fYear').value = '';
+  document.getElementById('fRole').value = '';
+  document.getElementById('fTools').value = '';
+  document.getElementById('fBehance').value = '';
+  document.getElementById('fCover').value = '';
+  document.getElementById('fSummary').value = '';
+  document.getElementById('fConcept').value = '';
+  document.getElementById('fApproach').value = '';
+  document.getElementById('fOutcome').value = '';
+  document.getElementById('fFeatured').value = 'false';
+  document.getElementById('fAccent').value = '#C8FF00';
+  document.getElementById('coverPreview').style.display = 'none';
+  document.getElementById('coverPreview').src = '';
+  galleryUrls = [];
+  renderGallery();
+  document.getElementById('formStatus').classList.remove('show');
+}
+
+function editProject(id) {
+  PROJECTS = getProjects();
+  const p = PROJECTS.find(x=>x.id===id);
+  if (!p) return;
+  resetForm();
+  document.getElementById('editId').value = id;
+  document.getElementById('fTitle').value = p.title;
+  document.getElementById('fClient').value = p.client;
+  document.getElementById('fCat').value = p.category;
+  document.getElementById('fYear').value = p.year;
+  document.getElementById('fRole').value = p.role||'';
+  document.getElementById('fTools').value = p.tools||'';
+  document.getElementById('fBehance').value = p.behanceUrl||'';
+  document.getElementById('fCover').value = p.cover;
+  document.getElementById('fSummary').value = p.summary||'';
+  document.getElementById('fConcept').value = p.concept||'';
+  document.getElementById('fApproach').value = p.approach||'';
+  document.getElementById('fOutcome').value = p.outcome||'';
+  document.getElementById('fFeatured').value = p.featured ? 'true' : 'false';
+  document.getElementById('fAccent').value = p.accent||'#C8FF00';
+  if (p.cover) { const img=document.getElementById('coverPreview'); img.src=p.cover; img.style.display='block'; }
+  galleryUrls = p.gallery ? [...p.gallery] : [];
+  renderGallery();
+  showView('new');
+}
+
+function saveProject() {
+  const title = document.getElementById('fTitle').value.trim();
+  const client = document.getElementById('fClient').value.trim();
+  const cover = document.getElementById('fCover').value.trim();
+  const summary = document.getElementById('fSummary').value.trim();
+  if (!title) return toast('Project title is required', 'err');
+  if (!client) return toast('Client name is required', 'err');
+  if (!cover) return toast('Cover image URL is required', 'err');
+  if (!summary) return toast('Project summary is required', 'err');
+
+  PROJECTS = getProjects();
+  const editId = parseInt(document.getElementById('editId').value);
+  const maxId = Math.max(0, ...PROJECTS.map(x=>x.id));
+
+  const proj = {
+    id: editId || maxId + 1,
+    title, client,
+    category: document.getElementById('fCat').value,
+    year: document.getElementById('fYear').value.trim() || new Date().getFullYear()+'',
+    role: document.getElementById('fRole').value.trim(),
+    tools: document.getElementById('fTools').value.trim(),
+    behanceUrl: document.getElementById('fBehance').value.trim(),
+    cover,
+    gallery: galleryUrls,
+    accent: document.getElementById('fAccent').value,
+    featured: document.getElementById('fFeatured').value === 'true',
+    summary,
+    concept: document.getElementById('fConcept').value.trim(),
+    approach: document.getElementById('fApproach').value.trim(),
+    outcome: document.getElementById('fOutcome').value.trim(),
+  };
+
+  if (editId) {
+    const idx = PROJECTS.findIndex(x=>x.id===editId);
+    if (idx>=0) PROJECTS[idx] = proj;
+  } else {
+    PROJECTS.push(proj);
+  }
+  saveProjects(PROJECTS);
+  document.getElementById('sbCount').textContent = PROJECTS.length;
+  const fs = document.getElementById('formStatus');
+  fs.classList.add('show');
+  setTimeout(() => fs.classList.remove('show'), 2500);
+  toast(editId ? 'Project updated!' : 'Project added!', 'ok');
+}
+
+function deleteProject(id) {
+  showConfirm(
+    'Delete Project',
+    'This will permanently remove the project from your portfolio. This cannot be undone.',
+    () => {
+      PROJECTS = getProjects();
+      PROJECTS = PROJECTS.filter(x=>x.id!==id);
+      saveProjects(PROJECTS);
+      renderTable();
+      renderDashboard();
+      toast('Project deleted', 'ok');
+    }
+  );
+}
+
+function previewCover() {
+  const url = document.getElementById('fCover').value.trim();
+  const img = document.getElementById('coverPreview');
+  if (url) { img.src=url; img.style.display='block'; }
+  else { img.style.display='none'; }
+}
+
+function setColor(hex) {
+  document.getElementById('fAccent').value = hex;
+  document.querySelectorAll('.cp').forEach(c => c.classList.toggle('sel', c.title===hex));
+}
+
+/* Gallery */
+function addGalleryImg() {
+  const url = document.getElementById('newImgUrl').value.trim();
+  if (!url) return;
+  galleryUrls.push(url);
+  document.getElementById('newImgUrl').value = '';
+  renderGallery();
+}
+function removeGalleryImg(idx) {
+  galleryUrls.splice(idx,1);
+  renderGallery();
+}
+function renderGallery() {
+  const list = document.getElementById('galleryList');
+  list.innerHTML = '';
+  galleryUrls.forEach((url,i) => {
+    const item = document.createElement('div');
+    item.className = 'gallery-item';
+    item.innerHTML = `<img class="gi-thumb" src="${url}" alt=""/><span class="gi-url">${url}</span><button class="gi-rm" onclick="removeGalleryImg(${i})" title="Remove">✕</button>`;
+    list.appendChild(item);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DATA EXPORT / IMPORT
+═══════════════════════════════════════════════════════════════ */
+function exportData() {
+  const data = JSON.stringify(getProjects(), null, 2);
+  const a = document.createElement('a');
+  a.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(data);
+  a.download = `salman-portfolio-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  toast('Data exported successfully', 'ok');
+}
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!Array.isArray(data)) return toast('Invalid JSON format', 'err');
+      saveProjects(data);
+      PROJECTS = data;
+      refreshAll();
+      toast(`Imported ${data.length} projects`, 'ok');
+    } catch { toast('Invalid JSON file', 'err'); }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CONFIRM DIALOG
+═══════════════════════════════════════════════════════════════ */
+function showConfirm(title, body, onOk) {
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmBody').textContent = body;
+  document.getElementById('confirmOk').onclick = () => { onOk(); closeConfirm(); };
+  document.getElementById('confirmBg').classList.add('open');
+}
+function closeConfirm() { document.getElementById('confirmBg').classList.remove('open'); }
+function confirmReset() {
+  showConfirm('Reset All Data', 'This will remove all your custom edits and restore the original 12 Behance projects. This cannot be undone.', () => {
+    localStorage.removeItem(STORAGE_KEY);
+    PROJECTS = getProjects();
+    refreshAll();
+    toast('Data reset to defaults', 'warn');
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════════════════════════ */
+let toastTimer;
+function toast(msg, type='ok') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = `toast ${type} show`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MISC
+═══════════════════════════════════════════════════════════════ */
+function refreshAll() {
+  PROJECTS = getProjects();
+  document.getElementById('sbCount').textContent = PROJECTS.length;
+  renderDashboard();
+}
+
+init();
+</script>
+</body>
+</html>
